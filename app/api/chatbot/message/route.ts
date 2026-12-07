@@ -5,7 +5,7 @@ import pool from "@/lib/db";
 import { gemini, GEMINI_MODEL } from "@/lib/gemini";
 import { KODIX_SYSTEM_PROMPT } from "@/lib/chatbot-prompt";
 
-// export const runtime = "nodejs";
+export const runtime = "nodejs";
 
 const requestSchema = z.object({
   sessionId: z.string().uuid(),
@@ -14,26 +14,42 @@ const requestSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 1. Parse request body
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON request." },
+        { status: 400 }
+      );
+    }
+
+    // 2. Validate request
     const parsed = requestSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid message or session ID." },
+        {
+          success: false,
+          error: "Invalid message or session ID.",
+          details: parsed.error.flatten(),
+        },
         { status: 400 }
       );
     }
 
     const { sessionId, message } = parsed.data;
 
-    // Create the conversation if it does not exist.
+    // 3. Create session if it doesn't exist
     await pool.execute(
       `INSERT IGNORE INTO chat_sessions (session_id)
        VALUES (?)`,
       [sessionId]
     );
 
-    // Retrieve recent conversation history.
+    // 4. Retrieve previous conversation history
     const [historyRows] = await pool.execute(
       `SELECT role, message
        FROM chat_messages
@@ -44,17 +60,13 @@ export async function POST(request: NextRequest) {
     );
 
     const history = (
-      historyRows as { role: "user" | "model"; message: string }[]
+      historyRows as {
+        role: "user" | "model";
+        message: string;
+      }[]
     ).reverse();
 
-    // Save the current customer message.
-    await pool.execute(
-      `INSERT INTO chat_messages (session_id, role, message)
-       VALUES (?, 'user', ?)`,
-      [sessionId, message]
-    );
-
-    // Convert stored messages into Gemini conversation format.
+    // 5. Prepare Gemini conversation
     const contents = [
       ...history.map((item) => ({
         role: item.role,
@@ -66,6 +78,7 @@ export async function POST(request: NextRequest) {
       },
     ];
 
+    // 6. Generate AI response
     const result = await gemini.models.generateContent({
       model: GEMINI_MODEL,
       contents,
@@ -82,13 +95,15 @@ export async function POST(request: NextRequest) {
       throw new Error("Gemini returned an empty response.");
     }
 
-    // Save AI response.
+    // 7. Save both messages only after successful generation
     await pool.execute(
-      `INSERT INTO chat_messages (session_id, role, message)
-       VALUES (?, 'model', ?)`,
-      [sessionId, answer]
+      `INSERT INTO chat_messages
+       (session_id, role, message)
+       VALUES (?, 'user', ?), (?, 'model', ?)`,
+      [sessionId, message, sessionId, answer]
     );
 
+    // 8. Return JSON response
     return NextResponse.json({
       success: true,
       answer,
@@ -96,7 +111,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error("KODIX chatbot error:", error);
+    console.error("KODIX CHATBOT ERROR:", error);
 
     return NextResponse.json(
       {
