@@ -1,4 +1,3 @@
-
 import mysql from "mysql2/promise";
 
 const pool = mysql.createPool({
@@ -9,9 +8,10 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
 
   waitForConnections: true,
-  connectionLimit: 5,
+  connectionLimit: 10,
   queueLimit: 0,
-  charset: "utf8mb4",
+
+  enableKeepAlive: true,
 });
 
 export default pool;
