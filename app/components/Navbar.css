@@ -1,0 +1,337 @@
+
+/* =================================
+   KODIX NAVBAR
+================================= */
+
+.kodix-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(11, 31, 51, 0.08);
+}
+
+.kodix-navbar-container {
+  width: min(1180px, calc(100% - 48px));
+  height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+
+/* .kodix-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.kodix-brand-symbol {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #FF6A00, #FF8A00);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  transform: skew(-8deg);
+}
+
+.kodix-brand-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: #0B1F33;
+}
+
+.kodix-brand-text small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-top: 5px;
+} */
+.kodix-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.kodix-logo {
+  width: 175px;
+  height: 58px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .kodix-logo {
+    width: 145px;
+    height: 48px;
+  }
+}
+/* DESKTOP NAVIGATION */
+
+.kodix-nav {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+}
+
+.kodix-nav-link {
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475467;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.kodix-nav-link:hover,
+.kodix-nav-link.kodix-active {
+  color: #FF6A00;
+}
+
+.kodix-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FF6A00;
+  transition: 0.3s ease;
+}
+
+.kodix-nav-link:hover::after,
+.kodix-nav-link.kodix-active::after {
+  width: 100%;
+}
+
+/* CTA BUTTON */
+
+.kodix-desktop-cta,
+.kodix-mobile-cta {
+  min-height: 43px;
+  padding: 0 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #FF8A00, #FF6A00);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.kodix-desktop-cta:hover,
+.kodix-mobile-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 106, 0, 0.2);
+}
+
+.kodix-mobile-cta {
+  display: none;
+}
+
+/* HAMBURGER */
+
+.kodix-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid #E5E9EF;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.kodix-menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  background: #0B1F33;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+/* HAMBURGER ANIMATION */
+
+.kodix-menu-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.kodix-menu-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.kodix-menu-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1000px) {
+
+  .kodix-navbar-container {
+    gap: 15px;
+  }
+
+  .kodix-nav {
+    gap: 17px;
+  }
+
+  .kodix-nav-link {
+    font-size: 11px;
+  }
+
+  .kodix-brand-text {
+    font-size: 21px;
+  }
+
+  .kodix-desktop-cta {
+    padding: 0 13px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 760px) {
+
+  .kodix-navbar-container {
+    width: calc(100% - 36px);
+    height: 72px;
+  }
+
+  .kodix-brand-symbol {
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+  }
+
+  .kodix-brand-text {
+    font-size: 20px;
+  }
+
+  .kodix-brand-text small {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+
+  /* SHOW HAMBURGER */
+
+  .kodix-menu-toggle {
+    display: flex;
+    z-index: 1002;
+  }
+
+  /* HIDE DESKTOP CTA */
+
+  .kodix-desktop-cta {
+    display: none;
+  }
+
+  /* MOBILE MENU */
+
+  .kodix-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 15px 22px 25px;
+    background: white;
+    border-top: 1px solid #E5E9EF;
+    border-bottom: 1px solid #E5E9EF;
+    box-shadow: 0 15px 30px rgba(11, 31, 51, 0.09);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+  }
+
+  .kodix-nav.kodix-nav-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .kodix-nav-link {
+    width: 100%;
+    padding: 14px 5px;
+    font-size: 13px;
+    border-bottom: 1px solid #F0F1F3;
+  }
+
+  .kodix-nav-link::after {
+    display: none;
+  }
+
+  .kodix-nav-link.kodix-active {
+    color: #FF6A00;
+    padding-left: 12px;
+    border-left: 3px solid #FF6A00;
+  }
+
+  .kodix-mobile-cta {
+    display: flex;
+    margin-top: 18px;
+    min-height: 46px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  .kodix-navbar-container {
+    width: calc(100% - 25px);
+  }
+
+  .kodix-brand-text {
+    font-size: 18px;
+  }
+
+  .kodix-brand-symbol {
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+  }
+
+}
