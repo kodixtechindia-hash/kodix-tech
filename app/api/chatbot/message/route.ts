@@ -2,10 +2,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import pool from "@/lib/db";
-import { gemini, GEMINI_MODEL } from "@/lib/gemini";
+import {
+  getGeminiClient,
+  getGeminiModel,
+} from "@/lib/gemini";
 import { KODIX_SYSTEM_PROMPT } from "@/lib/chatbot-prompt";
-
-export const runtime = "nodejs";
 
 const requestSchema = z.object({
   sessionId: z.string().uuid(),
@@ -21,7 +22,10 @@ export async function POST(request: NextRequest) {
       body = await request.json();
     } catch {
       return NextResponse.json(
-        { success: false, error: "Invalid JSON request." },
+        {
+          success: false,
+          error: "Invalid JSON request.",
+        },
         { status: 400 }
       );
     }
@@ -78,9 +82,13 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // 6. Generate AI response
-    const result = await gemini.models.generateContent({
-      model: GEMINI_MODEL,
+    // 6. Initialize Gemini only when the API is called
+    const ai = getGeminiClient();
+    const model = getGeminiModel();
+
+    // 7. Generate AI response
+    const result = await ai.models.generateContent({
+      model,
       contents,
       config: {
         systemInstruction: KODIX_SYSTEM_PROMPT,
@@ -95,7 +103,7 @@ export async function POST(request: NextRequest) {
       throw new Error("Gemini returned an empty response.");
     }
 
-    // 7. Save both messages only after successful generation
+    // 8. Save both messages after successful generation
     await pool.execute(
       `INSERT INTO chat_messages
        (session_id, role, message)
@@ -103,7 +111,7 @@ export async function POST(request: NextRequest) {
       [sessionId, message, sessionId, answer]
     );
 
-    // 8. Return JSON response
+    // 9. Return JSON response
     return NextResponse.json({
       success: true,
       answer,
@@ -116,7 +124,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "Our AI assistant is temporarily unavailable. Please try again.",
+        error:
+          "Our AI assistant is temporarily unavailable. Please try again.",
       },
       { status: 500 }
     );
