@@ -106,7 +106,7 @@ export default function Chatbot() {
 
       {/* FLOATING BUTTON */}
 
-     {!open && (
+     {/* {!open && (
   <button
     type="button"
     className="chatbot-launcher"
@@ -119,7 +119,20 @@ export default function Chatbot() {
     <span className="chatbot-launcher-icon">✦</span>
     <span className="chatbot-launcher-dot" />
   </button>
-)}
+)} */}
+
+<button
+  type="button"
+  className="chatbot-launcher"
+  onClick={() => {
+    alert("KODIX CHATBOT CLICKED");
+    setOpen(true);
+  }}
+  aria-label="Open KODIX AI chatbot"
+>
+  <span className="chatbot-launcher-icon">✦</span>
+  <span className="chatbot-launcher-dot" />
+</button>
 
       {/* CHAT WINDOW */}
 
