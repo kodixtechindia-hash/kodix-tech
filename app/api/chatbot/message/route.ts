@@ -1,17 +1,30 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import pool from "@/lib/db";
+
+import pool, {
+  checkDatabaseConnection,
+} from "@/lib/db";
+
 import {
   getGeminiClient,
   getGeminiModel,
 } from "@/lib/gemini";
+
 import { KODIX_SYSTEM_PROMPT } from "@/lib/chatbot-prompt";
+
+// ==========================================
+// REQUEST VALIDATION
+// ==========================================
 
 const requestSchema = z.object({
   sessionId: z.string().uuid(),
   message: z.string().trim().min(1).max(2000),
 });
+
+// ==========================================
+// POST - CHATBOT MESSAGE API
+// ==========================================
 
 export async function POST(request: NextRequest) {
   try {
@@ -46,14 +59,35 @@ export async function POST(request: NextRequest) {
 
     const { sessionId, message } = parsed.data;
 
-    // 3. Create session if it doesn't exist
+    // 3. Check active database connection
+    const dbCheck = await checkDatabaseConnection();
+
+    console.log(
+      "KODIX ACTIVE DATABASE:",
+      dbCheck.database
+    );
+
+    if (!dbCheck.success) {
+      throw new Error(
+        "KODIX database connection failed."
+      );
+    }
+
+    // Verify the expected production database
+    if (dbCheck.database !== "kodix_chatbot") {
+      throw new Error(
+        `Wrong database connected. Expected kodix_chatbot, connected to ${dbCheck.database}.`
+      );
+    }
+
+    // 4. Create session if it doesn't exist
     await pool.execute(
       `INSERT IGNORE INTO chat_sessions (session_id)
        VALUES (?)`,
       [sessionId]
     );
 
-    // 4. Retrieve previous conversation history
+    // 5. Retrieve previous conversation history
     const [historyRows] = await pool.execute(
       `SELECT role, message
        FROM chat_messages
@@ -70,7 +104,7 @@ export async function POST(request: NextRequest) {
       }[]
     ).reverse();
 
-    // 5. Prepare Gemini conversation
+    // 6. Prepare Gemini conversation
     const contents = [
       ...history.map((item) => ({
         role: item.role,
@@ -82,11 +116,11 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // 6. Initialize Gemini only when the API is called
+    // 7. Initialize Gemini
     const ai = getGeminiClient();
     const model = getGeminiModel();
 
-    // 7. Generate AI response
+    // 8. Generate AI response
     const result = await ai.models.generateContent({
       model,
       contents,
@@ -100,10 +134,12 @@ export async function POST(request: NextRequest) {
     const answer = result.text?.trim();
 
     if (!answer) {
-      throw new Error("Gemini returned an empty response.");
+      throw new Error(
+        "Gemini returned an empty response."
+      );
     }
 
-    // 8. Save both messages after successful generation
+    // 9. Save user and AI messages
     await pool.execute(
       `INSERT INTO chat_messages
        (session_id, role, message)
@@ -111,7 +147,7 @@ export async function POST(request: NextRequest) {
       [sessionId, message, sessionId, answer]
     );
 
-    // 9. Return JSON response
+    // 10. Return successful response
     return NextResponse.json({
       success: true,
       answer,
@@ -119,7 +155,15 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
+    // 11. Log backend error
     console.error("KODIX CHATBOT ERROR:", error);
+
+    if (error instanceof Error) {
+      console.error(
+        "KODIX ERROR MESSAGE:",
+        error.message
+      );
+    }
 
     return NextResponse.json(
       {
