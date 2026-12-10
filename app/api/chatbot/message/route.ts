@@ -4,7 +4,6 @@ import { z } from "zod";
 
 import pool, {
   checkDatabaseConnection,
-  checkChatbotTables,
 } from "@/lib/db";
 
 import {
@@ -24,12 +23,91 @@ const requestSchema = z.object({
 });
 
 // ==========================================
+// GEMINI RETRY FUNCTION
+// ==========================================
+
+async function generateGeminiResponse(
+  ai: ReturnType<typeof getGeminiClient>,
+  model: string,
+  contents: {
+    role: "user" | "model";
+    parts: { text: string }[];
+  }[]
+) {
+  const maxAttempts = 3;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      console.log(`KODIX GEMINI ATTEMPT: ${attempt}`);
+
+      const result = await ai.models.generateContent({
+        model,
+        contents,
+        config: {
+          systemInstruction: KODIX_SYSTEM_PROMPT,
+          temperature: 0.5,
+          maxOutputTokens: 700,
+        },
+      });
+
+      const answer = result.text?.trim();
+
+      if (!answer) {
+        throw new Error("Gemini returned an empty response.");
+      }
+
+      return answer;
+
+    } catch (error) {
+      const apiError = error as {
+        status?: number;
+        message?: string;
+        error?: {
+          code?: number;
+          status?: string;
+        };
+      };
+
+      const status =
+        apiError.status ?? apiError.error?.code;
+
+      const message = apiError.message || "";
+
+      const temporaryError =
+        status === 503 ||
+        status === 429 ||
+        status === 500 ||
+        message.includes("UNAVAILABLE") ||
+        message.includes("RESOURCE_EXHAUSTED") ||
+        message.includes("INTERNAL");
+
+      if (!temporaryError || attempt === maxAttempts) {
+        throw error;
+      }
+
+      const delay = attempt * 2000;
+
+      console.warn(
+        `KODIX GEMINI TEMPORARY ERROR. Retrying in ${delay}ms.`
+      );
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, delay)
+      );
+    }
+  }
+
+  throw new Error("Gemini failed after multiple attempts.");
+}
+
+// ==========================================
 // POST - CHATBOT MESSAGE API
 // ==========================================
 
 export async function POST(request: NextRequest) {
   try {
     // 1. Parse request body
+
     let body: unknown;
 
     try {
@@ -45,6 +123,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 2. Validate request
+
     const parsed = requestSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -61,6 +140,7 @@ export async function POST(request: NextRequest) {
     const { sessionId, message } = parsed.data;
 
     // 3. Check database connection
+
     const dbCheck = await checkDatabaseConnection();
 
     console.log(
@@ -70,11 +150,12 @@ export async function POST(request: NextRequest) {
 
     if (!dbCheck.success) {
       throw new Error(
-        dbCheck.error || "KODIX database connection failed."
+        dbCheck.error || "Database connection failed."
       );
     }
 
-    // 4. Create session if it doesn't exist
+    // 4. Create session if it does not exist
+
     await pool.execute(
       `INSERT IGNORE INTO chat_sessions (session_id)
        VALUES (?)`,
@@ -82,6 +163,7 @@ export async function POST(request: NextRequest) {
     );
 
     // 5. Retrieve previous conversation history
+
     const [historyRows] = await pool.execute(
       `SELECT role, message
        FROM chat_messages
@@ -99,43 +181,38 @@ export async function POST(request: NextRequest) {
     ).reverse();
 
     // 6. Prepare Gemini conversation
-    const contents = [
+
+    const contents: {
+      role: "user" | "model";
+      parts: { text: string }[];
+    }[] = [
       ...history.map((item) => ({
         role: item.role,
         parts: [{ text: item.message }],
       })),
       {
-        role: "user" as const,
+        role: "user",
         parts: [{ text: message }],
       },
     ];
 
     // 7. Initialize Gemini
+
     const ai = getGeminiClient();
     const model = getGeminiModel();
 
     console.log("KODIX GEMINI MODEL:", model);
 
-    // 8. Generate AI response
-    const result = await ai.models.generateContent({
+    // 8. Generate AI response with retry
+
+    const answer = await generateGeminiResponse(
+      ai,
       model,
-      contents,
-      config: {
-        systemInstruction: KODIX_SYSTEM_PROMPT,
-        temperature: 0.5,
-        maxOutputTokens: 700,
-      },
-    });
-
-    const answer = result.text?.trim();
-
-    if (!answer) {
-      throw new Error(
-        "Gemini returned an empty response."
-      );
-    }
+      contents
+    );
 
     // 9. Save user and AI messages
+
     await pool.execute(
       `INSERT INTO chat_messages
        (session_id, role, message)
@@ -144,6 +221,7 @@ export async function POST(request: NextRequest) {
     );
 
     // 10. Return successful response
+
     return NextResponse.json({
       success: true,
       answer,
@@ -152,6 +230,7 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     // 11. Log backend error
+
     console.error("KODIX CHATBOT ERROR:", error);
 
     if (error instanceof Error) {
@@ -161,13 +240,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const apiError = error as {
+      status?: number;
+      message?: string;
+    };
+
+    const isTemporaryAIError =
+      apiError.status === 503 ||
+      apiError.status === 429 ||
+      apiError.message?.includes("UNAVAILABLE") ||
+      apiError.message?.includes("RESOURCE_EXHAUSTED");
+
     return NextResponse.json(
       {
         success: false,
-        error:
-          "Our AI assistant is temporarily unavailable. Please try again.",
+        error: isTemporaryAIError
+          ? "Our AI service is currently busy. Please try again shortly."
+          : "Our AI assistant is temporarily unavailable. Please try again.",
       },
-      { status: 500 }
+      {
+        status: isTemporaryAIError ? 503 : 500,
+      }
     );
   }
 }
