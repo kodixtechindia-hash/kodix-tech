@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import pool, {
   checkDatabaseConnection,
+  checkChatbotTables,
 } from "@/lib/db";
 
 import {
