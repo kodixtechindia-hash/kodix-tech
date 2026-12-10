@@ -17,16 +17,29 @@ const dbConfig = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-
   connectTimeout: 10000,
 
+  // Enable verified TLS only in production when configured.
   ssl:
     isProduction && process.env.DB_SSL === "true"
       ? {
           rejectUnauthorized: true,
+          minVersion: "TLSv1.2",
         }
       : undefined,
 };
+
+// ==========================================
+// ENVIRONMENT DIAGNOSTICS
+// ==========================================
+
+console.log("KODIX DATABASE CONFIGURATION:", {
+  environment: process.env.NODE_ENV,
+  host: dbConfig.host,
+  database: dbConfig.database,
+  sslEnabled: Boolean(dbConfig.ssl),
+  sslSetting: process.env.DB_SSL,
+});
 
 // ==========================================
 // VALIDATE CONFIGURATION
@@ -47,13 +60,19 @@ if (isProduction) {
   if (missingVariables.length > 0) {
     console.error(
       "KODIX DATABASE CONFIGURATION ERROR:",
-      `Missing environment variables: ${missingVariables.join(", ")}`
+      missingVariables.join(", ")
+    );
+  }
+
+  if (process.env.DB_SSL !== "true") {
+    console.warn(
+      "KODIX WARNING: DB_SSL is not enabled in production."
     );
   }
 }
 
 // ==========================================
-// CREATE MYSQL POOL
+// CREATE MYSQL CONNECTION POOL
 // ==========================================
 
 const pool = mysql.createPool(dbConfig);
@@ -69,12 +88,19 @@ export async function checkDatabaseConnection() {
     connection = await pool.getConnection();
 
     const [rows] = await connection.query(
-      "SELECT DATABASE() AS database_name, VERSION() AS mysql_version"
+      `SELECT
+        DATABASE() AS database_name,
+        VERSION() AS mysql_version,
+        @@hostname AS mysql_hostname,
+        @@port AS mysql_port
+      `
     );
 
     const result = rows as {
       database_name: string | null;
       mysql_version: string;
+      mysql_hostname: string;
+      mysql_port: number;
     }[];
 
     const activeDatabase = result[0]?.database_name;
@@ -83,19 +109,19 @@ export async function checkDatabaseConnection() {
     console.log("KODIX DATABASE CONNECTION SUCCESS");
     console.log("Active database:", activeDatabase);
     console.log("MySQL version:", result[0]?.mysql_version);
+    console.log("MySQL hostname:", result[0]?.mysql_hostname);
+    console.log("MySQL port:", result[0]?.mysql_port);
+    console.log("SSL configured:", Boolean(dbConfig.ssl));
     console.log("=================================");
-
-    if (activeDatabase !== dbConfig.database) {
-      console.error("KODIX DATABASE NAME MISMATCH!");
-      console.error("Configured database:", dbConfig.database);
-      console.error("Connected database:", activeDatabase);
-    }
 
     return {
       success: true,
       database: activeDatabase,
       mysqlVersion: result[0]?.mysql_version,
+      hostname: result[0]?.mysql_hostname,
+      port: result[0]?.mysql_port,
     };
+
   } catch (error) {
     console.error("KODIX DATABASE CONNECTION FAILED:", error);
 
@@ -107,13 +133,14 @@ export async function checkDatabaseConnection() {
           ? error.message
           : "Unknown database connection error",
     };
+
   } finally {
     connection?.release();
   }
 }
 
 // ==========================================
-// EXPORT POOL
+// EXPORT MYSQL POOL
 // ==========================================
 
 export default pool;
