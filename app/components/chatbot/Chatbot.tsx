@@ -124,10 +124,7 @@ export default function Chatbot() {
 <button
   type="button"
   className="chatbot-launcher"
-  onClick={() => {
-    alert("KODIX CHATBOT CLICKED");
-    setOpen(true);
-  }}
+  onClick={() => setOpen(true)}
   aria-label="Open KODIX AI chatbot"
 >
   <span className="chatbot-launcher-icon">✦</span>

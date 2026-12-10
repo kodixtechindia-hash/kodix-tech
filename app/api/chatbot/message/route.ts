@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     const { sessionId, message } = parsed.data;
 
-    // 3. Check active database connection
+    // 3. Check database connection
     const dbCheck = await checkDatabaseConnection();
 
     console.log(
@@ -69,14 +69,7 @@ export async function POST(request: NextRequest) {
 
     if (!dbCheck.success) {
       throw new Error(
-        "KODIX database connection failed."
-      );
-    }
-
-    // Verify the expected production database
-    if (dbCheck.database !== "kodix_chatbot") {
-      throw new Error(
-        `Wrong database connected. Expected kodix_chatbot, connected to ${dbCheck.database}.`
+        dbCheck.error || "KODIX database connection failed."
       );
     }
 
@@ -119,6 +112,8 @@ export async function POST(request: NextRequest) {
     // 7. Initialize Gemini
     const ai = getGeminiClient();
     const model = getGeminiModel();
+
+    console.log("KODIX GEMINI MODEL:", model);
 
     // 8. Generate AI response
     const result = await ai.models.generateContent({
