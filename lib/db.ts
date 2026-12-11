@@ -7,53 +7,40 @@ import mysql from "mysql2/promise";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-// Production: GoDaddy cPanel MySQL
-// Development: Local XAMPP MySQL
+// Render production: GoDaddy cPanel MySQL
+// Local development: XAMPP MySQL
 
 const dbConfig: mysql.PoolOptions = {
-  host: isProduction
-    ? process.env.CPANEL_DB_HOST || ""
-    : process.env.DB_HOST || "127.0.0.1",
+  host: process.env.DB_HOST || "127.0.0.1",
 
-  port: Number(
-    isProduction
-      ? process.env.CPANEL_DB_PORT || 3306
-      : process.env.DB_PORT || 3306
-  ),
+  port: Number(process.env.DB_PORT || 3306),
 
-  user: isProduction
-    ? process.env.CPANEL_DB_USER || ""
-    : process.env.DB_USER || "root",
+  user: process.env.DB_USER || "root",
 
-  password: isProduction
-    ? process.env.CPANEL_DB_PASSWORD || ""
-    : process.env.DB_PASSWORD || "",
+  password: process.env.DB_PASSWORD || "",
 
-  database: isProduction
-    ? process.env.CPANEL_DB_NAME || ""
-    : process.env.DB_NAME || "kodix_ai",
+  database: process.env.DB_NAME || "kodix_ai",
 
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
   connectTimeout: 15000,
 
-  // Enable only if your cPanel MySQL connection requires SSL.
   ssl:
-    isProduction && process.env.CPANEL_DB_SSL === "true"
+    isProduction && process.env.DB_SSL === "true"
       ? { rejectUnauthorized: false }
       : undefined,
 };
 
 // ==========================================
-// PRODUCTION CONFIGURATION VALIDATION
+// VALIDATE PRODUCTION VARIABLES
 // ==========================================
 
 const requiredProductionVariables = [
-  "CPANEL_DB_HOST",
-  "CPANEL_DB_NAME",
-  "CPANEL_DB_USER",
-  "CPANEL_DB_PASSWORD",
+  "DB_HOST",
+  "DB_NAME",
+  "DB_USER",
+  "DB_PASSWORD",
 ];
 
 function getMissingVariables(): string[] {
@@ -119,6 +106,7 @@ export async function checkDatabaseConnection() {
       hostname: info.mysql_hostname,
       port: info.mysql_port,
     };
+
   } catch (error) {
     const message =
       error instanceof Error
@@ -132,6 +120,7 @@ export async function checkDatabaseConnection() {
       database: null,
       error: message,
     };
+
   } finally {
     connection?.release();
   }
@@ -182,6 +171,7 @@ export async function checkChatbotTables() {
       existingTables,
       missingTables,
     };
+
   } catch (error) {
     const message =
       error instanceof Error
@@ -196,6 +186,7 @@ export async function checkChatbotTables() {
       missingTables: requiredTables,
       error: message,
     };
+
   } finally {
     connection?.release();
   }
