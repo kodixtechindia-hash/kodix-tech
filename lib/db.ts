@@ -7,23 +7,62 @@ import mysql from "mysql2/promise";
 
 const isProduction = process.env.NODE_ENV === "production";
 
+// Production: GoDaddy cPanel MySQL
+// Development: Local XAMPP MySQL
+
 const dbConfig: mysql.PoolOptions = {
-  host: process.env.DB_HOST || "127.0.0.1",
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "kodix_ai",
+  host: isProduction
+    ? process.env.CPANEL_DB_HOST || ""
+    : process.env.DB_HOST || "127.0.0.1",
+
+  port: Number(
+    isProduction
+      ? process.env.CPANEL_DB_PORT || 3306
+      : process.env.DB_PORT || 3306
+  ),
+
+  user: isProduction
+    ? process.env.CPANEL_DB_USER || ""
+    : process.env.DB_USER || "root",
+
+  password: isProduction
+    ? process.env.CPANEL_DB_PASSWORD || ""
+    : process.env.DB_PASSWORD || "",
+
+  database: isProduction
+    ? process.env.CPANEL_DB_NAME || ""
+    : process.env.DB_NAME || "kodix_ai",
 
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  connectTimeout: 10000,
+  connectTimeout: 15000,
 
+  // Enable only if your cPanel MySQL connection requires SSL.
   ssl:
-    isProduction
+    isProduction && process.env.CPANEL_DB_SSL === "true"
       ? { rejectUnauthorized: false }
       : undefined,
 };
+
+// ==========================================
+// PRODUCTION CONFIGURATION VALIDATION
+// ==========================================
+
+const requiredProductionVariables = [
+  "CPANEL_DB_HOST",
+  "CPANEL_DB_NAME",
+  "CPANEL_DB_USER",
+  "CPANEL_DB_PASSWORD",
+];
+
+function getMissingVariables(): string[] {
+  if (!isProduction) return [];
+
+  return requiredProductionVariables.filter(
+    (key) => !process.env[key]?.trim()
+  );
+}
 
 // ==========================================
 // CREATE MYSQL POOL
@@ -39,6 +78,14 @@ export async function checkDatabaseConnection() {
   let connection: mysql.PoolConnection | undefined;
 
   try {
+    const missingVariables = getMissingVariables();
+
+    if (missingVariables.length > 0) {
+      throw new Error(
+        `Missing production database variables: ${missingVariables.join(", ")}`
+      );
+    }
+
     connection = await pool.getConnection();
 
     const [rows] = await connection.query(`
@@ -104,6 +151,14 @@ export async function checkChatbotTables() {
   let connection: mysql.PoolConnection | undefined;
 
   try {
+    const missingVariables = getMissingVariables();
+
+    if (missingVariables.length > 0) {
+      throw new Error(
+        `Missing production database variables: ${missingVariables.join(", ")}`
+      );
+    }
+
     connection = await pool.getConnection();
 
     const [rows] = await connection.query(
