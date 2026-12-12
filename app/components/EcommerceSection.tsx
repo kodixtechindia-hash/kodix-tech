@@ -167,7 +167,7 @@ export default function EcommerceSection() {
               Build Your Online Store <span>↗</span>
             </Link>
 
-            <Link href="/portfolio" className="ecommerce-secondary-btn">
+            <Link href="/ecommerce" className="ecommerce-secondary-btn">
               Explore Our Work
             </Link>
           </div>

@@ -30,8 +30,16 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  {
+   {
     number: "01",
+    icon: "◇",
+    title: "E-Commerce Solutions",
+    description:
+      "Feature-rich online stores with secure payments, product management and seamless shopping experiences.",
+    tags: ["E-Commerce", "Payments", "Admin"],
+  },
+  {
+    number: "02",
     icon: "⌘",
     title: "Website Design & Development",
     description:
@@ -39,21 +47,14 @@ const services = [
     tags: ["Next.js", "TypeScript", "SEO"],
   },
   {
-    number: "02",
+    number: "03",
     icon: "▣",
     title: "Web Application Development",
     description:
       "Scalable custom web applications designed to streamline operations and solve real business challenges.",
     tags: ["Node.js", "MySQL", "APIs"],
   },
-  {
-    number: "03",
-    icon: "◇",
-    title: "E-Commerce Solutions",
-    description:
-      "Feature-rich online stores with secure payments, product management and seamless shopping experiences.",
-    tags: ["E-Commerce", "Payments", "Admin"],
-  },
+ 
   {
     number: "04",
     icon: "✳",
@@ -110,101 +111,111 @@ export default function Home() {
       <Navbar/>
 
       {/* HERO */}
-      <section className="hero-section" id="home">
-        <div className="hero-grid-pattern" />
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
+     
+<section className="hero-section" id="home">
+  <div className="hero-grid-pattern" />
+  <div className="hero-glow hero-glow-one" />
+  <div className="hero-glow hero-glow-two" />
 
-        <div className="container hero-container">
-          <div className="hero-content">
-            <div className="eyebrow">
-              <span className="eyebrow-dot" />
-              YOUR TECHNOLOGY GROWTH PARTNER
-            </div>
+  <div className="container hero-container">
+    <div className="hero-content">
+      <div className="eyebrow">
+        <span className="eyebrow-dot" />
+        DIGITAL SOLUTIONS FOR SMALL BUSINESSES
+      </div>
 
-            <h1>
-              Building Digital
-              <br />
-              Experiences That
-              <br />
-              <span className="gradient-text">Drive Growth.</span>
-            </h1>
+      <h1>
+        Online Stores &
+        <br />
+        Websites for
+        <br />
+        <span className="gradient-text">
+          Small Businesses.
+        </span>
+      </h1>
 
-            <p className="hero-description">
-              We transform ideas into powerful digital solutions.
-              From modern websites to intelligent AI automation,
-              we help businesses innovate, scale and succeed.
-            </p>
+      <p className="hero-description">
+        Take your business online with professional website design,
+        powerful e-commerce stores and intelligent AI chatbots.
+        We build digital solutions that help small businesses
+        grow, reach more customers and increase sales.
+      </p>
 
-            <div className="hero-actions">
-              <Link href="#contact" className="btn btn-primary">
-                Start Your Project <span>↗</span>
-              </Link>
-              <Link href="#services" className="btn btn-outline">
-                Explore Services <span>→</span>
-              </Link>
-            </div>
+      <div className="hero-actions">
+        <Link href="#contact" className="btn btn-primary">
+          Book a Free Demo <span>↗</span>
+        </Link>
 
-            <div className="hero-trust">
-              <span className="trust-line" />
-              <p>Technology. Creativity. Measurable Growth.</p>
-            </div>
-          </div>
+        <Link href="#services" className="btn btn-outline">
+          Explore Services <span>→</span>
+        </Link>
+      </div>
 
-          <div className="hero-visual" aria-label="Digital technology illustration">
-            <div className="visual-orbit orbit-one" />
-            <div className="visual-orbit orbit-two" />
-            <div className="visual-center">
-              {/* <div className="visual-k">K</div>
-              <span>KODIX</span> */}
-               <Image
-    src="/images/kodix-logo.png"
-    alt="KODIX Technologies"
-    width={190}
-    height={65}
-    priority
-    className="kodix-logo"
-  />
-              {/* <small>TECHNOLOGIES</small> */}
-            </div>
+      <div className="hero-trust">
+        <span className="trust-line" />
+        <p>Websites. Online Stores. AI Automation.</p>
+      </div>
+    </div>
 
-            <div className="floating-card card-ai">
-              <span className="floating-icon orange-icon">✳</span>
-              <div>
-                <strong>AI Solutions</strong>
-                <small>Intelligent automation</small>
-              </div>
-            </div>
+    <div
+      className="hero-visual"
+      aria-label="KODIX digital services illustration"
+    >
+      <div className="visual-orbit orbit-one" />
+      <div className="visual-orbit orbit-two" />
 
-            <div className="floating-card card-web">
-              <span className="floating-icon navy-icon">⌘</span>
-              <div>
-                <strong>Web Development</strong>
-                <small>Built for performance</small>
-              </div>
-            </div>
+      <div className="visual-center">
+        <Image
+          src="/images/kodix-logo.png"
+          alt="KODIX Technologies"
+          width={190}
+          height={65}
+          priority
+          className="kodix-logo"
+        />
+      </div>
 
-            <div className="floating-card card-growth">
-              <span className="growth-icon">↗</span>
-              <div>
-                <strong>Business Growth</strong>
-                <small>Driven by technology</small>
-              </div>
-            </div>
-
-            <div className="visual-spark spark-one">✦</div>
-            <div className="visual-spark spark-two">✧</div>
-          </div>
+      {/* E-COMMERCE */}
+      <div className="floating-card card-ai">
+        <span className="floating-icon orange-icon">🛒</span>
+        <div>
+          <strong>E-Commerce Stores</strong>
+          <small>Sell products online</small>
         </div>
+      </div>
 
-        <div className="container hero-bottom">
-          <span>INNOVATE</span>
-          <i />
-          <span>TRANSFORM</span>
-          <i />
-          <span>GROW</span>
+      {/* WEBSITE DESIGN */}
+      <div className="floating-card card-web">
+        <span className="floating-icon navy-icon">⌘</span>
+        <div>
+          <strong>Website Design</strong>
+          <small>Modern & responsive websites</small>
         </div>
-      </section>
+      </div>
+
+      {/* AI CHATBOT */}
+      <div className="floating-card card-growth">
+        <span className="growth-icon">✳</span>
+        <div>
+          <strong>AI Chatbots</strong>
+          <small>Smart customer automation</small>
+        </div>
+      </div>
+
+      <div className="visual-spark spark-one">✦</div>
+      <div className="visual-spark spark-two">✧</div>
+    </div>
+  </div>
+
+  <div className="container hero-bottom">
+    <span>ONLINE STORES</span>
+    <i />
+    <span>WEB DESIGN</span>
+    <i />
+    <span>AI CHATBOTS</span>
+  </div>
+</section>
+
 
       {/* INTRO */}
       <section className="intro-section" id="about">
@@ -294,61 +305,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY KODIX */}
-      {/* <section className="why-section">
-        <div className="container why-grid">
-          <div className="why-content">
-            <span className="section-number">03 / WHY KODIX</span>
-            <h2>
-              Not just technology.
-              <br />
-              <span className="gradient-text">A growth mindset.</span>
-            </h2>
-            <p>
-              We approach every project with a clear purpose:
-              create meaningful digital solutions that help
-              your business move forward.
-            </p>
-
-            <div className="why-features">
-              <div>
-                <span className="feature-check">✓</span>
-                <p><strong>Business-first thinking</strong><small>Solutions aligned with your goals.</small></p>
-              </div>
-              <div>
-                <span className="feature-check">✓</span>
-                <p><strong>Modern technology</strong><small>Built with scalable, reliable tools.</small></p>
-              </div>
-              <div>
-                <span className="feature-check">✓</span>
-                <p><strong>Performance & SEO</strong><small>Experiences designed for visibility and speed.</small></p>
-              </div>
-              <div>
-                <span className="feature-check">✓</span>
-                <p><strong>Long-term partnership</strong><small>Support as your business evolves.</small></p>
-              </div>
-            </div>
-          </div>
-
-          <div className="why-visual">
-            <div className="why-orbit">
-              <div className="why-core">
-                <span>K</span>
-                <small>YOUR GROWTH</small>
-              </div>
-              <div className="why-node node-one">AI</div>
-              <div className="why-node node-two">WEB</div>
-              <div className="why-node node-three">DEV</div>
-              <div className="why-node node-four">SEO</div>
-            </div>
-            <div className="why-caption">
-              <span className="caption-dot" />
-              <span>Innovation meets execution.</span>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
+    
 
 <section className="why-section">
   <div className="container why-grid">
