@@ -1,0 +1,431 @@
+
+{
+  "Navbar": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "ecommerce": "E-Commerce",
+    "technology": "Technology",
+    "process": "Process",
+    "contact": "Contact",
+    "cta": "Book a Free Demo"
+  },
+  "Home": {
+    "seoTitle": "KODIX Technologies | Web Development, E-Commerce & AI Solutions",
+    "seoDescription": "KODIX Technologies helps businesses grow with professional website development, custom web applications, e-commerce solutions, AI automation and lead generation.",
+    "seoKeywords": "Web Development Company, Website Design, Web Application Development, Ecommerce Development, AI Chatbot Development, Lead Generation, KODIX Technologies",
+    "hero": {
+      "eyebrow": "DIGITAL SOLUTIONS FOR SMALL BUSINESSES",
+      "titleLine1": "Online Stores &",
+      "titleLine2": "Websites for",
+      "titleHighlight": "Small Businesses.",
+      "description": "Take your business online with professional website design, powerful e-commerce stores and intelligent AI chatbots. We build digital solutions that help small businesses grow, reach more customers and increase sales.",
+      "primaryButton": "Book a Free Demo",
+      "secondaryButton": "Explore Services",
+      "trust": "Websites. Online Stores. AI Automation.",
+      "cardEcommerce": "E-Commerce Stores",
+      "cardEcommerceText": "Sell products online",
+      "cardWebsite": "Website Design",
+      "cardWebsiteText": "Modern & responsive websites",
+      "cardAI": "AI Chatbots",
+      "cardAIText": "Smart customer automation",
+      "bottom1": "ONLINE STORES",
+      "bottom2": "WEB DESIGN",
+      "bottom3": "AI CHATBOTS"
+    },
+    "about": {
+      "label": "01 / ABOUT US",
+      "title": "Technology that moves",
+      "highlight": " your business forward.",
+      "paragraph1": "At KODIX Technologies, we believe technology should do more than look good. It should solve problems, simplify processes and create opportunities for growth.",
+      "paragraph2": "We combine creative thinking, modern development practices and smart technology to build digital experiences that make a difference.",
+      "link": "Discover KODIX",
+      "motto1": "Innovate.",
+      "motto2": "Transform.",
+      "motto3": "Grow."
+    },
+    "services": {
+      "label": "02 / WHAT WE DO",
+      "title": "Solutions built for",
+      "highlight": " what's next.",
+      "description": "Everything your business needs to build, connect and grow in a digital-first world.",
+      "discuss": "Discuss Your Project",
+      "explore": "Explore solution",
+      "items": [
+        {
+          "title": "E-Commerce Solutions",
+          "description": "Feature-rich online stores with secure payments, product management and seamless shopping experiences.",
+          "tags": ["E-Commerce", "Payments", "Admin"]
+        },
+        {
+          "title": "Website Design & Development",
+          "description": "Modern, responsive and SEO-friendly websites that create a powerful digital presence for your business.",
+          "tags": ["Next.js", "TypeScript", "SEO"]
+        },
+        {
+          "title": "Web Application Development",
+          "description": "Scalable custom web applications designed to streamline operations and solve real business challenges.",
+          "tags": ["Node.js", "MySQL", "APIs"]
+        },
+        {
+          "title": "AI & Smart Automation",
+          "description": "Intelligent chatbots and automation solutions that improve customer engagement and business efficiency.",
+          "tags": ["AI Chatbots", "Automation", "RAG"]
+        },
+        {
+          "title": "Lead Generation",
+          "description": "Digital strategies and conversion-focused experiences that help businesses attract quality leads.",
+          "tags": ["Landing Pages", "CRM", "Analytics"]
+        },
+        {
+          "title": "Digital Transformation",
+          "description": "Technology consulting and digital solutions that help businesses modernize and grow.",
+          "tags": ["Strategy", "Integration", "Growth"]
+        }
+      ]
+    },
+    "why": {
+      "label": "03 / WHY KODIX",
+      "title1": "We don't just build",
+      "title2": "technology.",
+      "highlight": "We build possibilities.",
+      "description": "Great technology starts with understanding your vision. We combine creativity, engineering and strategy to create digital solutions that move businesses forward.",
+      "features": [
+        {
+          "title": "Strategic Thinking",
+          "description": "Every solution begins with your business goals."
+        },
+        {
+          "title": "Future-Ready Technology",
+          "description": "Modern architecture built for scalability."
+        },
+        {
+          "title": "Performance Driven",
+          "description": "Speed, usability and SEO at the core."
+        },
+        {
+          "title": "Long-Term Partnership",
+          "description": "Technology that evolves with your business."
+        }
+      ],
+      "orbit1": "INNOVATION",
+      "orbit2": "TECHNOLOGY",
+      "orbit3": "GROWTH",
+      "caption": "Engineering tomorrow, today."
+    },
+    "technology": {
+      "label": "04 / OUR TECHNOLOGY",
+      "title": "Powered by the",
+      "highlight": " right technology.",
+      "description": "We select modern, proven technologies to create reliable and future-ready digital products."
+    },
+    "process": {
+      "label": "05 / HOW WE WORK",
+      "title": "A clear process.",
+      "highlight": " Better outcomes.",
+      "steps": [
+        "Understand your vision",
+        "Design the right solution",
+        "Develop with precision",
+        "Launch and grow"
+      ]
+    },
+    "cta": {
+      "label": "06 / LET'S BUILD SOMETHING",
+      "title1": "Have an idea?",
+      "title2": "Let's make it",
+      "highlight": "happen.",
+      "description": "Let's discuss how KODIX Technologies can help transform your ideas into meaningful digital solutions.",
+      "button": "Start a Conversation"
+    },
+    "footer": {
+      "description": "Building digital experiences for tomorrow.",
+      "explore": "Explore",
+      "about": "About Us",
+      "services": "Our Services",
+      "technology": "Technology",
+      "process": "Our Process",
+      "serviceTitle": "Services",
+      "webDevelopment": "Web Development",
+      "webApplications": "Web Applications",
+      "ecommerce": "E-Commerce",
+      "aiSolutions": "AI Solutions",
+      "contact": "Get in Touch",
+      "startProject": "Start a Project",
+      "copyright": "All rights reserved.",
+      "motto": "Innovate. Transform. Grow."
+    }
+  },
+  "EcommerceSection": {
+    "label": "E-COMMERCE SOLUTIONS",
+    "headingStart": "Turn Your Business Into a",
+    "headingHighlight": " Powerful Online Store.",
+    "description": "Take your business online with a smart, scalable and feature-rich e-commerce platform. Manage products, track orders and grow your sales — all from one place.",
+    "features": {
+      "inventory": "Smart Product & Inventory Management",
+      "payment": "Secure Payment Integration",
+      "orders": "Order & Customer Management",
+      "analytics": "Real-Time Sales Analytics"
+    },
+    "primaryButton": "Build Your Online Store",
+    "secondaryButton": "Explore Our Work",
+    "trustText": "Designed for growth. Built for performance.",
+    "dashboard": {
+      "storeOverview": "STORE OVERVIEW",
+      "livePreview": "LIVE PREVIEW",
+      "overview": "Dashboard Overview",
+      "welcome": "Welcome back, Admin 👋",
+      "last30Days": "Last 30 days",
+      "totalRevenue": "Total Revenue",
+      "totalOrders": "Total Orders",
+      "customers": "Customers",
+      "salesPerformance": "Sales Performance",
+      "revenueOverview": "Revenue overview",
+      "monthly": "Monthly",
+      "recentOrders": "Recent Orders",
+      "inventory": "Inventory",
+      "products": "Products",
+      "stockAvailability": "Stock availability",
+      "lowStock": "8 items low in stock",
+      "salesGrowing": "Sales Growing",
+      "storePerforming": "Your store is performing well",
+      "orderStatus": {
+        "paid": "Paid",
+        "pending": "Pending"
+      }
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun"
+    }
+  },
+
+   "EcommercePage": {
+    "seo": {
+      "title": "E-Commerce Website Development | KODIX Technologies",
+      "description": "Build a powerful e-commerce website with product management, secure payments, order tracking and a complete admin dashboard from KODIX Technologies.",
+      "keywords": [
+        "E-commerce website development",
+        "Online store development",
+        "E-commerce application",
+        "Shopping website development",
+        "E-commerce admin panel",
+        "KODIX Technologies"
+      ]
+    },
+    "hero": {
+      "kicker": "E-COMMERCE DEVELOPMENT",
+      "headingStart": "Build Your",
+      "headingMiddle": "Online Store.",
+      "headingHighlight": "Sell More. Grow Faster.",
+      "description": "Launch a powerful online store with custom design, smart product management, secure payments and seamless order management. Everything your business needs to sell online.",
+      "primaryButton": "Book a Free Demo",
+      "secondaryButton": "View Our Work",
+      "proof": {
+        "onlineStores": "ONLINE STORES",
+        "smartManagement": "SMART MANAGEMENT",
+        "secureCheckout": "SECURE CHECKOUT"
+      },
+      "visual": {
+        "platform": "E-COMMERCE PLATFORM",
+        "dashboard": "Your Store Dashboard",
+        "storeName": "YOUR STORE",
+        "bannerLabel": "DISCOVER SOMETHING NEW",
+        "bannerHeading": "Everything you love, in one place.",
+        "bannerButton": "EXPLORE STORE",
+        "products": "PRODUCTS",
+        "cart": "CART",
+        "checkout": "CHECKOUT"
+      },
+      "floating": {
+        "ordersTitle": "Order Management",
+        "ordersDescription": "Manage orders easily",
+        "paymentTitle": "Secure Payments",
+        "paymentDescription": "Online payments & COD",
+        "productsTitle": "Product Management",
+        "productsDescription": "Products, stock & offers"
+      },
+      "bottom": {
+        "design": "DESIGN",
+        "development": "DEVELOPMENT",
+        "growth": "GROWTH"
+      }
+    },
+    "intro": {
+      "kicker": "A COMPLETE E-COMMERCE SOLUTION",
+      "headingStart": "Everything you need to",
+      "headingHighlight": " sell online.",
+      "description": "From product discovery to order fulfilment, create a smooth experience for customers and a manageable workflow for your team.",
+      "capabilities": {
+        "storefront": {
+          "title": "Customer storefront",
+          "description": "A responsive shopping experience that helps customers discover products and complete purchases."
+        },
+        "admin": {
+          "title": "Admin management",
+          "description": "Manage products, categories, stock, orders, billing and promotions from one place."
+        },
+        "checkout": {
+          "title": "Checkout & payments",
+          "description": "Support online payment and Cash on Delivery with clear order confirmation steps."
+        }
+      }
+    },
+    "caseStudy": {
+      "kicker": "SELECTED E-COMMERCE PROJECT",
+      "description": "A live fashion e-commerce application with a customer shopping experience and an administration panel.",
+      "visitWebsite": "Visit Live Website",
+      "images": {
+        "dashboardAlt": "Yellow Boutique fashion admin sales analytics dashboard",
+        "dashboardTitle": "Admin dashboard & sales analytics",
+        "dashboardDescription": "Revenue overview, order statistics and reporting interface.",
+        "productAlt": "Yellow Boutique admin product management screen",
+        "productTitle": "Product management",
+        "productDescription": "Product catalogue with pricing, offers, stock, status and admin actions."
+      },
+      "imageNote": "Project screenshots supplied by KODIX. Dashboard figures are project data, not KODIX-wide performance results."
+    },
+    "features": {
+      "kicker": "FEATURES & FUNCTIONALITY",
+      "headingStart": "Designed for customers.",
+      "headingHighlight": "Controlled by your team.",
+      "customerTitle": "Customer features",
+      "customerDescription": "A convenient shopping journey from browsing to delivery.",
+      "adminTitle": "Admin features",
+      "adminDescription": "Tools to operate and manage the online store."
+    },
+    "customerFeatures": [
+      {
+        "title": "Home page",
+        "description": "Promotional banners, featured products, categories and special offers."
+      },
+      {
+        "title": "Product catalogue",
+        "description": "Product listings with category browsing, filters and sorting."
+      },
+      {
+        "title": "Product details",
+        "description": "Product photos, descriptions, pricing, sizes and availability."
+      },
+      {
+        "title": "Customer accounts",
+        "description": "Registration, login, Google login, forgot password and OTP verification."
+      },
+      {
+        "title": "Guest shopping",
+        "description": "Let customers browse and place orders without creating an account."
+      },
+      {
+        "title": "Cart and wishlist",
+        "description": "Add products, update quantities, remove items and save favourites."
+      },
+      {
+        "title": "Address management",
+        "description": "Add, edit, delete and select delivery addresses."
+      },
+      {
+        "title": "Checkout and payments",
+        "description": "Order summary, delivery charges, discounts, Razorpay and Cash on Delivery."
+      },
+      {
+        "title": "Orders and tracking",
+        "description": "Order history, order details, confirmation and shipment status."
+      },
+      {
+        "title": "Offers",
+        "description": "Discounted pricing, bulk discounts and special promotions."
+      }
+    ],
+    "adminFeatures": [
+      {
+        "title": "Dashboard & analytics",
+        "description": "Sales overview, order statistics and revenue reporting."
+      },
+      {
+        "title": "Product management",
+        "description": "Add, edit, delete and view products."
+      },
+      {
+        "title": "Product images & status",
+        "description": "Upload multiple product images and enable or disable products."
+      },
+      {
+        "title": "Category management",
+        "description": "Create, update and remove product categories."
+      },
+      {
+        "title": "Order management",
+        "description": "View orders, customer details and update order status."
+      },
+      {
+        "title": "Payments & COD",
+        "description": "Review payment methods, payment status and Cash on Delivery orders."
+      },
+      {
+        "title": "Billing & invoices",
+        "description": "Manage order billing and invoice information."
+      },
+      {
+        "title": "Courier management",
+        "description": "Add courier details and shipment tracking numbers."
+      },
+      {
+        "title": "Revenue management",
+        "description": "Review revenue and sales information."
+      },
+      {
+        "title": "Offers & promotions",
+        "description": "Create, edit and remove bulk percentage discounts and special offers."
+      }
+    ],
+    "workflow": {
+      "kicker": "ORDER WORKFLOW",
+      "headingStart": "From product browsing to",
+      "headingHighlight": " order confirmation."
+    },
+    "workflowSteps": [
+      "Browse products",
+      "Add to cart or Buy Now",
+      "Choose delivery address",
+      "Review order & discounts",
+      "Pay online or choose COD",
+      "Verify payment & place order",
+      "Receive confirmation",
+      "Track order status"
+    ],
+    "technology": {
+      "kicker": "TECHNOLOGY STACK",
+      "headingStart": "Built with proven",
+      "headingHighlight": " technologies.",
+      "note": "The technology stack can be tailored to your project requirements."
+    },
+    "technologies": [
+      "Angular",
+      "Core PHP",
+      "MySQL",
+      "Razorpay",
+      "JWT / OTP",
+      "GoDaddy cPanel"
+    ],
+    "tryOn": {
+      "kicker": "FUTURE-READY IDEAS",
+      "headingStart": "Explore AI-powered",
+      "headingHighlight": " shopping experiences.",
+      "description": "An AI virtual try-on experience has been discussed as a potential enhancement for fashion stores. Customers could upload a photo, select an item and preview an AI-generated look.",
+      "disclaimer": "Virtual try-on is a planned concept, not a confirmed live feature of Yellow Boutique."
+    },
+    "finalCta": {
+      "kicker": "LET'S BUILD YOUR STORE",
+      "heading": "Ready to take your business online?",
+      "description": "Tell us about your products and business. We'll help you plan the right e-commerce solution.",
+      "button": "Book a Free Demo"
+    }
+  }
+}
+
+
+

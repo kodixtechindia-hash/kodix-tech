@@ -2,45 +2,35 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import "./Navbar.css";
 
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "../../../i18n/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
+
 const navItems = [
-  { name: "Home", href: "/#home", section: "home" },
-  { name: "About", href: "/#about", section: "about" },
-  { name: "Services", href: "/#services", section: "services" },
-  { name: "E-Commerce", href: "/ecommerce", section: "ecommerce" },
-  { name: "Technology", href: "/#technology", section: "technology" },
-  { name: "Process", href: "/#process", section: "process" },
-  { name: "Contact", href: "/#contact", section: "contact" },
-];
+  { key: "home", href: "/#home", section: "home" },
+  { key: "about", href: "/#about", section: "about" },
+  { key: "services", href: "/#services", section: "services" },
+  { key: "ecommerce", href: "/ecommerce", section: "ecommerce" },
+  { key: "technology", href: "/#technology", section: "technology" },
+  { key: "process", href: "/#process", section: "process" },
+  { key: "contact", href: "/contact", section: "contact" }
+] as const;
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const t = useTranslations("Navbar");
   const pathname = usePathname();
 
   const closeMenu = () => setMenuOpen(false);
 
-  // On the homepage, use section anchors.
-  // On other pages, navigate back to the homepage section.
-  const getHref = (href: string) => {
-    if (href.startsWith("/#") && pathname === "/") {
-      return href.replace("/", "");
-    }
-
-    return href;
-  };
-
   const isActive = (item: (typeof navItems)[number]) => {
-    if (item.section === "ecommerce") {
-      return pathname === "/ecommerce";
-    }
-
-    if (item.section === "home") {
-      return pathname === "/";
-    }
+    if (item.section === "home") return pathname === "/";
+    if (item.section === "ecommerce") return pathname === "/ecommerce";
+    if (item.section === "contact") return pathname === "/contact";
 
     return false;
   };
@@ -74,34 +64,39 @@ export default function Navbar() {
         >
           {navItems.map((item) => (
             <Link
-              key={item.name}
-              href={getHref(item.href)}
+              key={item.key}
+              href={item.href}
               className={`kodix-nav-link ${
                 isActive(item) ? "kodix-active" : ""
               }`}
               onClick={closeMenu}
               aria-current={isActive(item) ? "page" : undefined}
             >
-              {item.name}
+              {t(item.key)}
             </Link>
           ))}
 
+          {/* MOBILE LANGUAGE SWITCHER */}
+          <LanguageSwitcher />
+
           {/* MOBILE CTA */}
           <Link
-            href={getHref("/#contact")}
+            href="/contact"
             className="kodix-mobile-cta"
             onClick={closeMenu}
           >
-            Book a Free Demo <span>↗</span>
+            {t("cta")} <span>↗</span>
           </Link>
         </nav>
 
+        {/* DESKTOP LANGUAGE SWITCHER */}
+        <div className="kodix-language-desktop">
+          <LanguageSwitcher />
+        </div>
+
         {/* DESKTOP CTA */}
-        <Link
-          href={getHref("/#contact")}
-          className="kodix-desktop-cta"
-        >
-          Book a Free Demo <span>↗</span>
+        <Link href="/contact" className="kodix-desktop-cta">
+          {t("cta")} <span>↗</span>
         </Link>
 
         {/* MOBILE MENU BUTTON */}

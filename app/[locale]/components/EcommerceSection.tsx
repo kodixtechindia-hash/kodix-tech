@@ -2,7 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "../../../i18n/navigation";
 import "./EcommerceSection.css";
 
 const bars = [35, 55, 42, 70, 50, 85, 62, 95, 72, 100, 78, 90];
@@ -12,33 +13,36 @@ const orders = [
     initials: "JD",
     name: "John David",
     id: "#ORD-1024",
-    status: "Paid",
+    status: "paid",
     type: "normal",
   },
   {
     initials: "AM",
     name: "Anna Martin",
     id: "#ORD-1025",
-    status: "Pending",
+    status: "pending",
     type: "orange",
   },
   {
     initials: "RK",
     name: "Robert King",
     id: "#ORD-1026",
-    status: "Paid",
+    status: "paid",
     type: "purple",
   },
 ];
 
 const stats = [
-  { label: "Total Revenue", value: 124850, prefix: "₹", growth: "12.8%" },
-  { label: "Total Orders", value: 1248, prefix: "", growth: "8.4%" },
-  { label: "Customers", value: 856, prefix: "", growth: "15.2%" },
+  { value: 124850 },
+  { value: 1248 },
+  { value: 856 },
 ];
 
 export default function EcommerceSection() {
+  const t = useTranslations("EcommerceSection");
+
   const dashboardRef = useRef<HTMLDivElement>(null);
+
   const [revenue, setRevenue] = useState(0);
   const [totalOrders, setTotalOrders] = useState(0);
   const [customers, setCustomers] = useState(0);
@@ -94,7 +98,11 @@ export default function EcommerceSection() {
   // Subtle mouse-follow 3D tilt
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const card = dashboardRef.current;
-    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    if (
+      !card ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
@@ -126,55 +134,53 @@ export default function EcommerceSection() {
         <div className="ecommerce-content">
           <span className="ecommerce-label">
             <span className="ecommerce-label-dot" />
-            E-COMMERCE SOLUTIONS
+            {t("label")}
           </span>
 
           <h2>
-            Turn Your Business Into a
-            <span> Powerful Online Store.</span>
+            {t("headingStart")}
+            <span>{t("headingHighlight")}</span>
           </h2>
 
           <p className="ecommerce-description">
-            Take your business online with a smart, scalable and
-            feature-rich e-commerce platform. Manage products,
-            track orders and grow your sales — all from one place.
+            {t("description")}
           </p>
 
           <div className="ecommerce-features">
             <div>
               <span>✓</span>
-              Smart Product & Inventory Management
+              {t("features.inventory")}
             </div>
 
             <div>
               <span>✓</span>
-              Secure Payment Integration
+              {t("features.payment")}
             </div>
 
             <div>
               <span>✓</span>
-              Order & Customer Management
+              {t("features.orders")}
             </div>
 
             <div>
               <span>✓</span>
-              Real-Time Sales Analytics
+              {t("features.analytics")}
             </div>
           </div>
 
           <div className="ecommerce-actions">
             <Link href="/contact" className="ecommerce-primary-btn">
-              Build Your Online Store <span>↗</span>
+              {t("primaryButton")} <span>↗</span>
             </Link>
 
             <Link href="/ecommerce" className="ecommerce-secondary-btn">
-              Explore Our Work
+              {t("secondaryButton")}
             </Link>
           </div>
 
           <div className="ecommerce-trust">
             <span className="trust-line" />
-            <span>Designed for growth. Built for performance.</span>
+            <span>{t("trustText")}</span>
           </div>
         </div>
 
@@ -185,7 +191,9 @@ export default function EcommerceSection() {
 
           <div
             ref={dashboardRef}
-            className={`ecommerce-dashboard ${visible ? "dashboard-visible" : ""}`}
+            className={`ecommerce-dashboard ${
+              visible ? "dashboard-visible" : ""
+            }`}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
@@ -198,12 +206,12 @@ export default function EcommerceSection() {
 
                 <div>
                   <strong>KODIX COMMERCE</strong>
-                  <small>STORE OVERVIEW</small>
+                  <small>{t("dashboard.storeOverview")}</small>
                 </div>
               </div>
 
               <span className="dashboard-live">
-                <i /> LIVE PREVIEW
+                <i /> {t("dashboard.livePreview")}
               </span>
             </div>
 
@@ -211,30 +219,32 @@ export default function EcommerceSection() {
 
             <div className="dashboard-welcome">
               <div>
-                <h3>Dashboard Overview</h3>
-                <p>Welcome back, Admin 👋</p>
+                <h3>{t("dashboard.overview")}</h3>
+                <p>{t("dashboard.welcome")}</p>
               </div>
 
-              <span className="dashboard-date">Last 30 days⌄</span>
+              <span className="dashboard-date">
+                {t("dashboard.last30Days")}⌄
+              </span>
             </div>
 
             {/* STATISTICS */}
 
             <div className="dashboard-stats">
               <div className="dashboard-stat">
-                <small>Total Revenue</small>
+                <small>{t("dashboard.totalRevenue")}</small>
                 <strong>₹{revenue.toLocaleString("en-IN")}</strong>
                 <span className="stat-growth">↗ 12.8%</span>
               </div>
 
               <div className="dashboard-stat">
-                <small>Total Orders</small>
+                <small>{t("dashboard.totalOrders")}</small>
                 <strong>{totalOrders.toLocaleString("en-IN")}</strong>
                 <span className="stat-growth">↗ 8.4%</span>
               </div>
 
               <div className="dashboard-stat">
-                <small>Customers</small>
+                <small>{t("dashboard.customers")}</small>
                 <strong>{customers.toLocaleString("en-IN")}</strong>
                 <span className="stat-growth">↗ 15.2%</span>
               </div>
@@ -245,11 +255,11 @@ export default function EcommerceSection() {
             <div className="dashboard-chart-card">
               <div className="chart-heading">
                 <div>
-                  <strong>Sales Performance</strong>
-                  <small>Revenue overview</small>
+                  <strong>{t("dashboard.salesPerformance")}</strong>
+                  <small>{t("dashboard.revenueOverview")}</small>
                 </div>
 
-                <span>Monthly⌄</span>
+                <span>{t("dashboard.monthly")}⌄</span>
               </div>
 
               <div className="dashboard-chart">
@@ -278,12 +288,12 @@ export default function EcommerceSection() {
               </div>
 
               <div className="chart-months">
-                <span>Jan</span>
-                <span>Feb</span>
-                <span>Mar</span>
-                <span>Apr</span>
-                <span>May</span>
-                <span>Jun</span>
+                <span>{t("months.jan")}</span>
+                <span>{t("months.feb")}</span>
+                <span>{t("months.mar")}</span>
+                <span>{t("months.apr")}</span>
+                <span>{t("months.may")}</span>
+                <span>{t("months.jun")}</span>
               </div>
             </div>
 
@@ -291,7 +301,7 @@ export default function EcommerceSection() {
 
             <div className="dashboard-bottom">
               <div className="dashboard-orders">
-                <strong>Recent Orders</strong>
+                <strong>{t("dashboard.recentOrders")}</strong>
 
                 {orders.map((order, index) => (
                   <div
@@ -314,30 +324,30 @@ export default function EcommerceSection() {
 
                     <span
                       className={`order-status ${
-                        order.status === "Pending" ? "pending" : ""
+                        order.status === "pending" ? "pending" : ""
                       }`}
                     >
-                      {order.status}
+                      {t(`dashboard.orderStatus.${order.status}`)}
                     </span>
                   </div>
                 ))}
               </div>
 
               <div className="dashboard-inventory">
-                <strong>Inventory</strong>
+                <strong>{t("dashboard.inventory")}</strong>
 
                 <div className="inventory-number">
-                  248 <small>Products</small>
+                  248 <small>{t("dashboard.products")}</small>
                 </div>
 
                 <div className="inventory-progress">
                   <span />
                 </div>
 
-                <small>Stock availability</small>
+                <small>{t("dashboard.stockAvailability")}</small>
 
                 <div className="inventory-alert">
-                  <span>!</span> 8 items low in stock
+                  <span>!</span> {t("dashboard.lowStock")}
                 </div>
               </div>
             </div>
@@ -345,12 +355,16 @@ export default function EcommerceSection() {
 
           {/* FLOATING NOTIFICATION */}
 
-          <div className={`dashboard-float-card ${visible ? "float-visible" : ""}`}>
+          <div
+            className={`dashboard-float-card ${
+              visible ? "float-visible" : ""
+            }`}
+          >
             <span className="float-icon">↗</span>
 
             <div>
-              <strong>Sales Growing</strong>
-              <small>Your store is performing well</small>
+              <strong>{t("dashboard.salesGrowing")}</strong>
+              <small>{t("dashboard.storePerforming")}</small>
             </div>
           </div>
 

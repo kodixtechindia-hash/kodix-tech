@@ -1,45 +1,55 @@
 
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "../../../i18n/navigation";
 import Navbar from "../components/Navbar";
 import "./EcommercePage.css";
 
-const customerFeatures = [
-  ["Home page", "Promotional banners, featured products, categories and special offers."],
-  ["Product catalogue", "Product listings with category browsing, filters and sorting."],
-  ["Product details", "Product photos, descriptions, pricing, sizes and availability."],
-  ["Customer accounts", "Registration, login, Google login, forgot password and OTP verification."],
-  ["Guest shopping", "Let customers browse and place orders without creating an account."],
-  ["Cart and wishlist", "Add products, update quantities, remove items and save favourites."],
-  ["Address management", "Add, edit, delete and select delivery addresses."],
-  ["Checkout and payments", "Order summary, delivery charges, discounts, Razorpay and Cash on Delivery."],
-  ["Orders and tracking", "Order history, order details, confirmation and shipment status."],
-  ["Offers", "Discounted pricing, bulk discounts and special promotions."],
-];
+type Props = {
+  params: Promise<{ locale: string }>;
+};
 
-const adminFeatures = [
-  ["Dashboard & analytics", "Sales overview, order statistics and revenue reporting."],
-  ["Product management", "Add, edit, delete and view products."],
-  ["Product images & status", "Upload multiple product images and enable or disable products."],
-  ["Category management", "Create, update and remove product categories."],
-  ["Order management", "View orders, customer details and update order status."],
-  ["Payments & COD", "Review payment methods, payment status and Cash on Delivery orders."],
-  ["Billing & invoices", "Manage order billing and invoice information."],
-  ["Courier management", "Add courier details and shipment tracking numbers."],
-  ["Revenue management", "Review revenue and sales information."],
-  ["Offers & promotions", "Create, edit and remove bulk percentage discounts and special offers."],
-];
+type Feature = {
+  title: string;
+  description: string;
+};
 
-const technologies = [
-  "Angular",
-  "Core PHP",
-  "MySQL",
-  "Razorpay",
-  "JWT / OTP",
-  "GoDaddy cPanel",
-];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "EcommercePage" });
 
-export default function EcommercePage() {
+  return {
+    title: t("seo.title"),
+    description: t("seo.description"),
+    keywords: t.raw("seo.keywords") as string[],
+    alternates: {
+      canonical: `/${locale}/ecommerce`,
+      languages: {
+        en: "/en/ecommerce",
+        ta: "/ta/ecommerce",
+        "x-default": "/en/ecommerce",
+      },
+    },
+    openGraph: {
+      title: t("seo.title"),
+      description: t("seo.description"),
+      url: `https://kodix.co.in/${locale}/ecommerce`,
+      siteName: "KODIX Technologies",
+      type: "website",
+      locale: locale === "ta" ? "ta_IN" : "en_IN",
+    },
+  };
+}
+
+export default async function EcommercePage() {
+  const t = await getTranslations("EcommercePage");
+
+  const customerFeatures = t.raw("customerFeatures") as Feature[];
+  const adminFeatures = t.raw("adminFeatures") as Feature[];
+  const technologies = t.raw("technologies") as string[];
+  const workflowSteps = t.raw("workflowSteps") as string[];
+
   return (
     <>
       <Navbar />
@@ -61,23 +71,18 @@ export default function EcommercePage() {
 
               <span className="ecom-kicker">
                 <i />
-                E-COMMERCE DEVELOPMENT
+                {t("hero.kicker")}
               </span>
 
               <h1>
-                Build Your
+                {t("hero.headingStart")}
                 <br />
-                Online Store.
+                {t("hero.headingMiddle")}
                 <br />
-                <span>Sell More. Grow Faster.</span>
+                <span>{t("hero.headingHighlight")}</span>
               </h1>
 
-              <p>
-                Launch a powerful online store with custom design,
-                smart product management, secure payments and
-                seamless order management. Everything your
-                business needs to sell online.
-              </p>
+              <p>{t("hero.description")}</p>
 
               <div className="ecom-hero-actions">
 
@@ -85,7 +90,7 @@ export default function EcommercePage() {
                   href="/#contact"
                   className="ecom-btn ecom-btn-primary"
                 >
-                  Book a Free Demo
+                  {t("hero.primaryButton")}
                   <span>↗</span>
                 </Link>
 
@@ -93,18 +98,18 @@ export default function EcommercePage() {
                   href="#yellow-boutique"
                   className="ecom-btn ecom-btn-secondary"
                 >
-                  View Our Work
+                  {t("hero.secondaryButton")}
                   <span>↓</span>
                 </a>
 
               </div>
 
               <div className="ecom-proof-line">
-                <span>ONLINE STORES</span>
+                <span>{t("hero.proof.onlineStores")}</span>
                 <b />
-                <span>SMART MANAGEMENT</span>
+                <span>{t("hero.proof.smartManagement")}</span>
                 <b />
-                <span>SECURE CHECKOUT</span>
+                <span>{t("hero.proof.secureCheckout")}</span>
               </div>
 
             </div>
@@ -121,9 +126,9 @@ export default function EcommercePage() {
                 <div className="ecom-visual-header">
                   <div>
                     <span className="ecom-visual-label">
-                      E-COMMERCE PLATFORM
+                      {t("hero.visual.platform")}
                     </span>
-                    <h3>Your Store Dashboard</h3>
+                    <h3>{t("hero.visual.dashboard")}</h3>
                   </div>
 
                   <span className="ecom-live-dot" />
@@ -133,15 +138,15 @@ export default function EcommercePage() {
 
                   <div className="ecom-store-top">
                     <span className="ecom-store-logo">K</span>
-                    <strong>YOUR STORE</strong>
+                    <strong>{t("hero.visual.storeName")}</strong>
                     <span className="ecom-store-menu">☰</span>
                   </div>
 
                   <div className="ecom-store-banner">
-                    <span>DISCOVER SOMETHING NEW</span>
-                    <h3>Everything you love, in one place.</h3>
+                    <span>{t("hero.visual.bannerLabel")}</span>
+                    <h3>{t("hero.visual.bannerHeading")}</h3>
                     <div className="ecom-store-banner-button">
-                      EXPLORE STORE ↗
+                      {t("hero.visual.bannerButton")} ↗
                     </div>
                   </div>
 
@@ -162,9 +167,9 @@ export default function EcommercePage() {
                   </div>
 
                   <div className="ecom-store-footer">
-                    <span>PRODUCTS</span>
-                    <span>CART</span>
-                    <span>CHECKOUT</span>
+                    <span>{t("hero.visual.products")}</span>
+                    <span>{t("hero.visual.cart")}</span>
+                    <span>{t("hero.visual.checkout")}</span>
                   </div>
 
                 </div>
@@ -176,24 +181,24 @@ export default function EcommercePage() {
               <div className="ecom-floating-info ecom-floating-orders">
                 <span className="ecom-floating-icon orange-bg">▤</span>
                 <div>
-                  <strong>Order Management</strong>
-                  <small>Manage orders easily</small>
+                  <strong>{t("hero.floating.ordersTitle")}</strong>
+                  <small>{t("hero.floating.ordersDescription")}</small>
                 </div>
               </div>
 
               <div className="ecom-floating-info ecom-floating-payment">
                 <span className="ecom-floating-icon navy-bg">₹</span>
                 <div>
-                  <strong>Secure Payments</strong>
-                  <small>Online payments & COD</small>
+                  <strong>{t("hero.floating.paymentTitle")}</strong>
+                  <small>{t("hero.floating.paymentDescription")}</small>
                 </div>
               </div>
 
               <div className="ecom-floating-info ecom-floating-products">
                 <span className="ecom-floating-icon amber-bg">▦</span>
                 <div>
-                  <strong>Product Management</strong>
-                  <small>Products, stock & offers</small>
+                  <strong>{t("hero.floating.productsTitle")}</strong>
+                  <small>{t("hero.floating.productsDescription")}</small>
                 </div>
               </div>
 
@@ -205,11 +210,11 @@ export default function EcommercePage() {
           </div>
 
           <div className="ecom-shell ecom-hero-bottom">
-            <span>DESIGN</span>
+            <span>{t("hero.bottom.design")}</span>
             <i />
-            <span>DEVELOPMENT</span>
+            <span>{t("hero.bottom.development")}</span>
             <i />
-            <span>GROWTH</span>
+            <span>{t("hero.bottom.growth")}</span>
           </div>
 
         </section>
@@ -221,46 +226,36 @@ export default function EcommercePage() {
         <section className="ecom-intro ecom-shell">
 
           <span className="ecom-kicker">
-            A COMPLETE E-COMMERCE SOLUTION
+            {t("intro.kicker")}
           </span>
 
           <h2>
-            Everything you need to
-            <span> sell online.</span>
+            {t("intro.headingStart")}
+            <span>{t("intro.headingHighlight")}</span>
           </h2>
 
           <p className="ecom-section-lead">
-            From product discovery to order fulfilment, create a smooth
-            experience for customers and a manageable workflow for your team.
+            {t("intro.description")}
           </p>
 
           <div className="ecom-capability-grid">
 
             <article>
               <span>01</span>
-              <h3>Customer storefront</h3>
-              <p>
-                A responsive shopping experience that helps customers
-                discover products and complete purchases.
-              </p>
+              <h3>{t("intro.capabilities.storefront.title")}</h3>
+              <p>{t("intro.capabilities.storefront.description")}</p>
             </article>
 
             <article>
               <span>02</span>
-              <h3>Admin management</h3>
-              <p>
-                Manage products, categories, stock, orders, billing
-                and promotions from one place.
-              </p>
+              <h3>{t("intro.capabilities.admin.title")}</h3>
+              <p>{t("intro.capabilities.admin.description")}</p>
             </article>
 
             <article>
               <span>03</span>
-              <h3>Checkout & payments</h3>
-              <p>
-                Support online payment and Cash on Delivery with
-                clear order confirmation steps.
-              </p>
+              <h3>{t("intro.capabilities.checkout.title")}</h3>
+              <p>{t("intro.capabilities.checkout.description")}</p>
             </article>
 
           </div>
@@ -278,15 +273,12 @@ export default function EcommercePage() {
 
               <div>
                 <span className="ecom-kicker">
-                  SELECTED E-COMMERCE PROJECT
+                  {t("caseStudy.kicker")}
                 </span>
 
                 <h2>Yellow Boutique</h2>
 
-                <p>
-                  A live fashion e-commerce application with a
-                  customer shopping experience and an administration panel.
-                </p>
+                <p>{t("caseStudy.description")}</p>
               </div>
 
               <a
@@ -295,7 +287,7 @@ export default function EcommercePage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit Live Website ↗
+                {t("caseStudy.visitWebsite")} ↗
               </a>
 
             </div>
@@ -306,16 +298,14 @@ export default function EcommercePage() {
 
                 <Image
                   src="/images/yellow-boutique-admin-dashboard.webp"
-                  alt="Yellow Boutique fashion admin sales analytics dashboard"
+                  alt={t("caseStudy.images.dashboardAlt")}
                   width={1897}
                   height={882}
                 />
 
                 <figcaption>
-                  <strong>Admin dashboard & sales analytics</strong>
-                  <span>
-                    Revenue overview, order statistics and reporting interface.
-                  </span>
+                  <strong>{t("caseStudy.images.dashboardTitle")}</strong>
+                  <span>{t("caseStudy.images.dashboardDescription")}</span>
                 </figcaption>
 
               </figure>
@@ -324,17 +314,14 @@ export default function EcommercePage() {
 
                 <Image
                   src="/images/yellow-boutique-product-management.webp"
-                  alt="Yellow Boutique admin product management screen"
+                  alt={t("caseStudy.images.productAlt")}
                   width={1897}
                   height={894}
                 />
 
                 <figcaption>
-                  <strong>Product management</strong>
-                  <span>
-                    Product catalogue with pricing, offers, stock,
-                    status and admin actions.
-                  </span>
+                  <strong>{t("caseStudy.images.productTitle")}</strong>
+                  <span>{t("caseStudy.images.productDescription")}</span>
                 </figcaption>
 
               </figure>
@@ -342,8 +329,7 @@ export default function EcommercePage() {
             </div>
 
             <p className="ecom-image-note">
-              Project screenshots supplied by KODIX. Dashboard figures
-              are project data, not KODIX-wide performance results.
+              {t("caseStudy.imageNote")}
             </p>
 
           </div>
@@ -358,13 +344,13 @@ export default function EcommercePage() {
           <div className="ecom-feature-heading">
 
             <span className="ecom-kicker">
-              FEATURES & FUNCTIONALITY
+              {t("features.kicker")}
             </span>
 
             <h2>
-              Designed for customers.
+              {t("features.headingStart")}
               <br />
-              <span>Controlled by your team.</span>
+              <span>{t("features.headingHighlight")}</span>
             </h2>
 
           </div>
@@ -377,19 +363,17 @@ export default function EcommercePage() {
                 <span>01</span>
 
                 <div>
-                  <h3>Customer features</h3>
-                  <p>
-                    A convenient shopping journey from browsing to delivery.
-                  </p>
+                  <h3>{t("features.customerTitle")}</h3>
+                  <p>{t("features.customerDescription")}</p>
                 </div>
               </div>
 
-              {customerFeatures.map(([title, description]) => (
-                <article className="ecom-feature-row" key={title}>
+              {customerFeatures.map((feature, index) => (
+                <article className="ecom-feature-row" key={index}>
                   <span>✓</span>
                   <div>
-                    <h4>{title}</h4>
-                    <p>{description}</p>
+                    <h4>{feature.title}</h4>
+                    <p>{feature.description}</p>
                   </div>
                 </article>
               ))}
@@ -402,19 +386,17 @@ export default function EcommercePage() {
                 <span>02</span>
 
                 <div>
-                  <h3>Admin features</h3>
-                  <p>
-                    Tools to operate and manage the online store.
-                  </p>
+                  <h3>{t("features.adminTitle")}</h3>
+                  <p>{t("features.adminDescription")}</p>
                 </div>
               </div>
 
-              {adminFeatures.map(([title, description]) => (
-                <article className="ecom-feature-row" key={title}>
+              {adminFeatures.map((feature, index) => (
+                <article className="ecom-feature-row" key={index}>
                   <span>✓</span>
                   <div>
-                    <h4>{title}</h4>
-                    <p>{description}</p>
+                    <h4>{feature.title}</h4>
+                    <p>{feature.description}</p>
                   </div>
                 </article>
               ))}
@@ -433,28 +415,19 @@ export default function EcommercePage() {
           <div className="ecom-shell">
 
             <span className="ecom-kicker">
-              ORDER WORKFLOW
+              {t("workflow.kicker")}
             </span>
 
             <h2>
-              From product browsing to
-              <span> order confirmation.</span>
+              {t("workflow.headingStart")}
+              <span>{t("workflow.headingHighlight")}</span>
             </h2>
 
             <div className="ecom-steps">
 
-              {[
-                "Browse products",
-                "Add to cart or Buy Now",
-                "Choose delivery address",
-                "Review order & discounts",
-                "Pay online or choose COD",
-                "Verify payment & place order",
-                "Receive confirmation",
-                "Track order status",
-              ].map((step, i) => (
+              {workflowSteps.map((step, i) => (
 
-                <div className="ecom-step" key={step}>
+                <div className="ecom-step" key={i}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <p>{step}</p>
                 </div>
@@ -472,12 +445,12 @@ export default function EcommercePage() {
         <section className="ecom-tech ecom-shell">
 
           <span className="ecom-kicker">
-            TECHNOLOGY STACK
+            {t("technology.kicker")}
           </span>
 
           <h2>
-            Built with proven
-            <span> technologies.</span>
+            {t("technology.headingStart")}
+            <span>{t("technology.headingHighlight")}</span>
           </h2>
 
           <div className="ecom-tech-list">
@@ -487,7 +460,7 @@ export default function EcommercePage() {
           </div>
 
           <p className="ecom-tech-note">
-            The technology stack can be tailored to your project requirements.
+            {t("technology.note")}
           </p>
 
         </section>
@@ -502,25 +475,17 @@ export default function EcommercePage() {
 
             <div>
               <span className="ecom-kicker">
-                FUTURE-READY IDEAS
+                {t("tryOn.kicker")}
               </span>
 
               <h2>
-                Explore AI-powered
-                <span> shopping experiences.</span>
+                {t("tryOn.headingStart")}
+                <span>{t("tryOn.headingHighlight")}</span>
               </h2>
 
-              <p>
-                An AI virtual try-on experience has been discussed as
-                a potential enhancement for fashion stores. Customers
-                could upload a photo, select an item and preview an
-                AI-generated look.
-              </p>
+              <p>{t("tryOn.description")}</p>
 
-              <small>
-                Virtual try-on is a planned concept, not a confirmed
-                live feature of Yellow Boutique.
-              </small>
+              <small>{t("tryOn.disclaimer")}</small>
             </div>
 
             <div className="ecom-tryon-mark">
@@ -539,23 +504,18 @@ export default function EcommercePage() {
           <div className="ecom-shell">
 
             <span className="ecom-kicker">
-              LET'S BUILD YOUR STORE
+              {t("finalCta.kicker")}
             </span>
 
-            <h2>
-              Ready to take your business online?
-            </h2>
+            <h2>{t("finalCta.heading")}</h2>
 
-            <p>
-              Tell us about your products and business.
-              We'll help you plan the right e-commerce solution.
-            </p>
+            <p>{t("finalCta.description")}</p>
 
             <Link
               href="/#contact"
               className="ecom-btn ecom-btn-primary"
             >
-              Book a Free Demo
+              {t("finalCta.button")}
               <span>↗</span>
             </Link>
 

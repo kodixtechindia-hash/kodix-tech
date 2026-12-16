@@ -335,3 +335,53 @@
   }
 
 }
+
+
+/* language switcher */
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.language-switcher button {
+  border: none;
+  background: transparent;
+  color: var(--slate);
+  cursor: pointer;
+  font: inherit;
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+
+.language-switcher button:hover,
+.language-switcher button.language-active {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.language-switcher span {
+  color: var(--border);
+}
+
+.kodix-language-desktop {
+  display: flex;
+  align-items: center;
+}
+
+.kodix-nav .language-switcher {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .kodix-language-desktop {
+    display: none;
+  }
+
+  .kodix-nav .language-switcher {
+    display: flex;
+    margin: 15px 0;
+  }
+}
