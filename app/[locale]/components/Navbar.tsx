@@ -14,7 +14,7 @@ const navItems = [
   { key: "about", href: "/#about", section: "about" },
   { key: "services", href: "/#services", section: "services" },
   { key: "ecommerce", href: "/ecommerce", section: "ecommerce" },
-  { key: "Products", href: "/products", section: "Products" },
+  { key: "Products", href: "/products", section: "products" },
   // { key: "process", href: "/#process", section: "process" },
   { key: "contact", href: "/contact", section: "contact" },
 ] as const;
