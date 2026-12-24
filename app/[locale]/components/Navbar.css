@@ -385,3 +385,35 @@
     margin: 15px 0;
   }
 }
+
+/* Language switcher */
+.kodix-language-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .kodix-navbar-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .kodix-language-desktop {
+        display: flex;
+        margin-left: auto;
+        margin-right: 15px;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .kodix-menu-toggle {
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1002;
+    }
+}

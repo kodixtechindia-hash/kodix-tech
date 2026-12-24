@@ -14,9 +14,9 @@ const navItems = [
   { key: "about", href: "/#about", section: "about" },
   { key: "services", href: "/#services", section: "services" },
   { key: "ecommerce", href: "/ecommerce", section: "ecommerce" },
-  { key: "technology", href: "/#technology", section: "technology" },
-  { key: "process", href: "/#process", section: "process" },
-  { key: "contact", href: "/contact", section: "contact" }
+  { key: "Products", href: "/products", section: "Products" },
+  // { key: "process", href: "/#process", section: "process" },
+  { key: "contact", href: "/contact", section: "contact" },
 ] as const;
 
 export default function Navbar() {
@@ -27,13 +27,21 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const isActive = (item: (typeof navItems)[number]) => {
-    if (item.section === "home") return pathname === "/";
-    if (item.section === "ecommerce") return pathname === "/ecommerce";
-    if (item.section === "contact") return pathname === "/contact";
+const isActive = (item: (typeof navItems)[number]) => {
+  if (item.section === "home") {
+    return pathname === "/";
+  }
 
-    return false;
-  };
+  if (item.section === "products") {
+    return pathname === "/products";
+  }
+
+  if (item.section === "ecommerce") {
+    return pathname === "/ecommerce";
+  }
+
+  return pathname === item.href;
+};
 
   return (
     <header className="kodix-header">
@@ -70,7 +78,7 @@ export default function Navbar() {
                 isActive(item) ? "kodix-active" : ""
               }`}
               onClick={closeMenu}
-              aria-current={isActive(item) ? "page" : undefined}
+              aria-current={(item) ? "page" : undefined}
             >
               {t(item.key)}
             </Link>

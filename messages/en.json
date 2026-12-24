@@ -8,8 +8,31 @@
     "technology": "Technology",
     "process": "Process",
     "contact": "Contact",
+    "Products": "Products",
     "cta": "Book a Free Demo"
   },
+
+"footer": {
+  "motto": "Building Digital Experiences",
+  "description": "We create modern websites, web applications and smart digital solutions to help businesses grow.",
+  "explore": "Explore",
+  "about": "About Us",
+  "services": "Services",
+  "technology": "Technology",
+  "process": "Our Process",
+  "serviceTitle": "Our Services",
+  "webDevelopment": "Website Development",
+  "webApplications": "Web Applications",
+  "ecommerce": "E-Commerce Application",
+  "aiSolutions": "AI Chatbot",
+  "hotelBooking": "Hotel Booking Application",
+  "chatbot": "Rule-Based Chatbot",
+  "contact": "Contact Us",
+  "startProject": "Start a Project",
+  "copyright": "All rights reserved."
+},
+
+
   "Home": {
     "seoTitle": "KODIX Technologies | Web Development, E-Commerce & AI Solutions",
     "seoDescription": "KODIX Technologies helps businesses grow with professional website development, custom web applications, e-commerce solutions, AI automation and lead generation.",
@@ -423,6 +446,557 @@
       "heading": "Ready to take your business online?",
       "description": "Tell us about your products and business. We'll help you plan the right e-commerce solution.",
       "button": "Book a Free Demo"
+    }
+  },
+  "ContactPage": {
+    "hero": {
+      "eyebrow": "LET'S START A CONVERSATION",
+      "headingStart": "Have a project",
+      "headingMiddle": "in mind?",
+      "headingHighlight": "Let's talk.",
+      "description": "Whether you need a business website, an online store, a web application or AI-powered automation, we're ready to help bring your ideas to life.",
+      "primaryButton": "Send an Enquiry",
+      "secondaryButton": "Explore E-Commerce"
+    },
+    "information": {
+      "label": "CONTACT INFORMATION",
+      "headingStart": "Let's build something",
+      "headingHighlight": " great together.",
+      "description": "Tell us about your business and what you're looking to achieve. We'll get back to you to discuss your requirements.",
+      "emailLabel": "Email us",
+      "websiteLabel": "Visit our website",
+      "servicesHeading": "How we can help"
+    },
+    "services": {
+      "website": "Website Design & Development",
+      "ecommerce": "E-Commerce Development",
+      "webApplication": "Web Application Development",
+      "seo": "SEO & Digital Growth",
+      "ai": "AI Chatbots & Automation",
+      "leadGeneration": "Lead Generation Solutions",
+      "other": "Other"
+    },
+    "form": {
+      "label": "PROJECT ENQUIRY",
+      "heading": "Tell us about your project.",
+      "description": "Fill in the details below and we'll be in touch.",
+      "nameLabel": "Your name *",
+      "namePlaceholder": "Enter your name",
+      "businessLabel": "Business name",
+      "businessPlaceholder": "Your business name",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Your contact number",
+      "serviceLabel": "What do you need? *",
+      "servicePlaceholder": "Select a service",
+      "messageLabel": "Project details *",
+      "messagePlaceholder": "Tell us about your requirements...",
+      "submitting": "Submitting...",
+      "submitButton": "Send Enquiry",
+      "privacy": "Your information will only be used to respond to your enquiry.",
+      "successTitle": "Thank you for contacting KODIX!",
+      "successDescription": "Your enquiry has been submitted successfully.",
+      "configurationError": "Form configuration is missing. Please contact us directly by email.",
+      "submitError": "Unable to submit your enquiry.",
+      "generalError": "Something went wrong. Please try again."
+    },
+    "bottomCta": {
+      "heading": "Let's turn your idea into reality.",
+      "description": "Have questions? We're just an email away."
+    }
+  },
+
+  "ProductsPage": {
+    "metaTitle": "Our Products | KODIX Technologies",
+    "metaDescription": "Explore KODIX Technologies products, including e-commerce applications, hotel booking systems and chatbot solutions.",
+    "eyebrow": "OUR DIGITAL PRODUCTS",
+    "heroTitle": "Technology That",
+    "heroHighlight": "Moves Business Forward.",
+    "heroDescription": "Discover powerful digital products built to simplify business operations, improve customer experiences and support business growth.",
+    "exploreProducts": "Explore Products",
+    "getInTouch": "Get in Touch",
+    "heroVisualLabel": "Digital Solutions",
+    "sectionEyebrow": "WHAT WE BUILD",
+    "sectionTitle": "Products Designed for",
+    "sectionHighlight": "Your Business.",
+    "sectionDescription": "From online stores to intelligent customer support, explore our digital solutions built for modern businesses.",
+    "featuresTitle": "Key Features",
+    "learnMore": "Learn More",
+    "bookFreeDemo": "Book a Free Demo",
+    "ecommerce": {
+      "title": "E-Commerce Application",
+      "description": "Launch and manage your online business with a complete e-commerce platform designed for smooth shopping experiences and efficient administration.",
+      "features": [
+        "Customer-friendly shopping experience",
+        "Product and category management",
+        "Shopping cart and checkout",
+        "Order and inventory management",
+        "Secure payment integration",
+        "Admin dashboard and reports"
+      ]
+    },
+    "hotel": {
+      "title": "Hotel Booking Application",
+      "description": "Manage hotel reservations, rooms and customer bookings through an integrated hotel booking and management solution.",
+      "features": [
+        "Online room reservations",
+        "Room and availability management",
+        "Booking and cancellation management",
+        "Customer booking details",
+        "Payment integration",
+        "Admin booking dashboard"
+      ]
+    },
+    "aiChatbot": {
+      "title": "AI Chatbot",
+      "description": "Enhance customer engagement with an intelligent AI-powered chatbot that understands questions and provides conversational responses.",
+      "features": [
+        "AI-powered conversations",
+        "Natural language understanding",
+        "Automated customer support",
+        "Business information assistance",
+        "Lead generation support",
+        "Website integration"
+      ]
+    },
+    "Chatbot": {
+      "title": "Chatbot",
+      "description": "Automate common customer interactions with a rule-based chatbot that delivers predefined answers and guides visitors.",
+      "features": [
+        "Predefined question and answers",
+        "Automated FAQ responses",
+        "Quick reply options",
+        "Custom conversation flows",
+        "Contact and enquiry collection",
+        "Website integration"
+      ]
+    },
+    "ctaEyebrow": "HAVE A PROJECT IN MIND?",
+    "ctaTitle": "Let's Build Something Great Together.",
+    "ctaDescription": "Tell us about your business requirements and let's find the right digital solution for you.",
+    "ctaButton": "Discuss Your Project"
+  },
+
+
+  "AIChatbotPage": {
+    "metaTitle": "AI Chatbot Solutions | KODIX Technologies",
+    "metaDescription": "Transform customer communication with intelligent AI chatbot solutions from KODIX Technologies. Automate support, generate leads and engage customers.",
+    "bookFreeDemo": "Book a Free Demo",
+    "hero": {
+      "eyebrow": "Intelligent AI Chatbot Solutions",
+      "title": "Make Every Customer Conversation",
+      "highlight": "Smarter with AI.",
+      "description": "Transform the way your business communicates. Our AI-powered chatbot helps answer customer questions, showcase products and services, capture leads and provide instant assistance around the clock.",
+      "explore": "Explore Features",
+      "pointOne": "24/7 Customer Support",
+      "pointTwo": "Smart Lead Generation",
+      "pointThree": "Intelligent Responses"
+    },
+    "preview": {
+      "botName": "KODIX AI Assistant",
+      "online": "Online now",
+      "today": "TODAY",
+      "welcome": "Hello! Welcome to KODIX Technologies. How can I help you today?",
+      "question": "Tell me about your services.",
+      "answer": "Absolutely! We offer web development, e-commerce applications, AI chatbot solutions and more. What would you like to explore?",
+      "optionOne": "Our Services",
+      "optionTwo": "Our Products",
+      "optionThree": "Contact Us",
+      "input": "Type your message...",
+      "smartLabel": "Intelligent AI Responses",
+      "leadLabel": "Lead Generation"
+    },
+    "intro": {
+      "eyebrow": "Meet Your AI Assistant",
+      "title": "More Than a Chatbot.",
+      "highlight": "A Business Assistant.",
+      "description": "Give your website an intelligent assistant that understands your business information and helps visitors find what they need. From answering common questions to collecting customer enquiries, make every interaction more valuable."
+    },
+    "features": {
+      "eyebrow": "What Our AI Can Do",
+      "heading": "Everything Your Business Needs,",
+      "highlight": "In One AI Chatbot.",
+      "description": "A powerful combination of AI intelligence, customer engagement and business automation.",
+      "ai": {
+        "title": "AI Integration",
+        "description": "Integrate AI technology to understand customer questions and provide relevant, context-aware responses based on your business information."
+      },
+      "leads": {
+        "title": "Lead Generation",
+        "description": "Collect customer names, phone numbers, email addresses and requirements to help your business turn conversations into potential opportunities."
+      },
+      "products": {
+        "title": "Product Information",
+        "description": "Help customers discover products, understand product features, explore pricing information and find suitable solutions."
+      },
+      "services": {
+        "title": "Service Information",
+        "description": "Present your services, explain features and answer customer questions about the solutions your business provides."
+      },
+      "company": {
+        "title": "Company Information",
+        "description": "Share your company profile, business details, working information and other important details through conversations."
+      },
+      "contact": {
+        "title": "Contact Assistance",
+        "description": "Help visitors find your contact details and guide them towards submitting enquiries or connecting with your team."
+      }
+    },
+    "benefits": {
+      "eyebrow": "Business Advantages",
+      "title": "Work Smarter.",
+      "highlight": "Respond Faster.",
+      "description": "Give your customers a better experience while helping your team save time on repetitive enquiries.",
+      "items": [
+        "Provide customer assistance around the clock.",
+        "Respond to common questions instantly.",
+        "Capture and organise potential customer leads.",
+        "Reduce repetitive manual enquiries.",
+        "Make products and services easier to discover.",
+        "Improve customer engagement on your website."
+      ],
+      "visualTitle": "Your Intelligent Business Assistant",
+      "visualDescription": "A smarter way to connect with visitors, answer questions and support your business.",
+      "statOne": "Customer availability",
+      "statTwo": "Smart conversations"
+    },
+    "steps": {
+      "eyebrow": "Simple Implementation",
+      "heading": "How Your AI Chatbot",
+      "highlight": "Works.",
+      "description": "A straightforward process to bring intelligent conversations to your business website.",
+      "one": {
+        "title": "Understand Your Business",
+        "description": "We collect your company details, products, services and frequently asked questions."
+      },
+      "two": {
+        "title": "AI Integration",
+        "description": "We configure the AI chatbot with your business information and conversation requirements."
+      },
+      "three": {
+        "title": "Website Integration",
+        "description": "We integrate the chatbot into your website so visitors can interact with your business."
+      },
+      "four": {
+        "title": "Engage and Generate Leads",
+        "description": "Your chatbot can answer questions, guide visitors and collect customer enquiries."
+      }
+    },
+    "industries": {
+      "eyebrow": "Where It Works",
+      "title": "AI Solutions for",
+      "highlight": "Different Industries.",
+      "description": "Make customer communication easier across different types of businesses.",
+      "items": [
+        "E-commerce Businesses",
+        "Hotels and Hospitality",
+        "Education and Training",
+        "Healthcare Services",
+        "Real Estate",
+        "Professional Services"
+      ]
+    },
+    "cta": {
+      "eyebrow": "Let's Get Started",
+      "title": "Ready to Make Your Business",
+      "highlight": "AI-Powered?",
+      "description": "Let's discuss your business requirements and show you how an intelligent chatbot can improve your customer communication.",
+      "contact": "Contact Our Team"
+    }
+  },
+
+   "HotelBookingPage": {
+    "metaTitle": "Hotel Booking Software | KODIX Technologies",
+    "metaDescription": "Manage hotel reservations, rooms, guests, payments and hotel operations with a modern hotel booking application developed by KODIX Technologies.",
+    "bookFreeDemo": "Book a Free Demo",
+    "hero": {
+      "eyebrow": "Smart Hotel Booking Solutions",
+      "title": "Simplify Hotel Bookings.",
+      "highlight": "Elevate Guest Experiences.",
+      "description": "Manage your hotel operations with a powerful booking application. Handle room availability, reservations, guest details, payments and administration through one convenient platform.",
+      "explore": "Explore Features",
+      "pointOne": "Easy Room Management",
+      "pointTwo": "Online Reservations",
+      "pointThree": "Centralised Dashboard"
+    },
+    "preview": {
+      "brand": "Hotel Manager",
+      "subtitle": "Management Dashboard",
+      "welcome": "Welcome back",
+      "dashboard": "Dashboard Overview",
+      "totalRooms": "Total Rooms",
+      "bookings": "Bookings",
+      "guests": "Guests",
+      "available": "Available",
+      "recentBookings": "Recent Bookings",
+      "viewAll": "View All",
+      "deluxeRoom": "Deluxe Room",
+      "standardRoom": "Standard Room",
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "bookingSuccess": "Booking Confirmed",
+      "easyManagement": "Easy Hotel Management"
+    },
+    "intro": {
+      "eyebrow": "Hotel Management Made Easier",
+      "title": "One Platform.",
+      "highlight": "Complete Hotel Management.",
+      "description": "Give your hotel a modern digital booking experience. Our hotel booking application helps hotel owners manage reservations, rooms, guest information and daily operations while making it easier for customers to book their stay online."
+    },
+    "features": {
+      "eyebrow": "Powerful Application Features",
+      "heading": "Everything Your Hotel Needs,",
+      "highlight": "In One Platform.",
+      "description": "Manage your hotel efficiently with an integrated booking and administration system.",
+      "rooms": {
+        "title": "Room Management",
+        "description": "Create room categories, manage room details, update prices and monitor room availability from one dashboard."
+      },
+      "bookings": {
+        "title": "Online Reservations",
+        "description": "Allow customers to search available rooms, select their stay dates and make reservations through your website."
+      },
+      "payments": {
+        "title": "Online Payments",
+        "description": "Integrate secure online payment gateways to collect booking payments and manage payment information."
+      },
+      "guests": {
+        "title": "Guest Management",
+        "description": "Manage guest details, booking history, check-in information and customer reservation records."
+      },
+      "dashboard": {
+        "title": "Admin Dashboard",
+        "description": "Manage bookings, rooms, guests, availability and important hotel operations from a centralised dashboard."
+      },
+      "reports": {
+        "title": "Reports and Analytics",
+        "description": "View booking activity, occupancy information and revenue summaries to understand your hotel performance."
+      }
+    },
+    "platform": {
+      "eyebrow": "Complete Digital Experience",
+      "title": "Two Interfaces.",
+      "highlight": "One Complete Solution.",
+      "description": "Provide a smooth booking experience for customers and convenient management tools for your hotel team.",
+      "customer": {
+        "title": "Customer Website",
+        "description": "A responsive booking experience that helps customers explore your hotel and reserve rooms online.",
+        "items": [
+          "Browse available rooms and categories.",
+          "View room details, images and pricing.",
+          "Select check-in and check-out dates.",
+          "Enter guest information.",
+          "Complete online booking and payment.",
+          "Receive booking confirmation."
+        ]
+      },
+      "admin": {
+        "title": "Hotel Admin Panel",
+        "description": "A centralised administration interface to manage bookings and everyday hotel operations.",
+        "items": [
+          "Manage room categories and room details.",
+          "Update room prices and availability.",
+          "View and manage reservations.",
+          "Manage guest information.",
+          "Track booking and payment status.",
+          "View booking reports and dashboard summaries."
+        ]
+      }
+    },
+    "benefits": {
+      "eyebrow": "Why Choose Our Application",
+      "title": "Manage Better.",
+      "highlight": "Serve Guests Better.",
+      "description": "Simplify everyday hotel operations and create a convenient booking journey for your customers.",
+      "items": [
+        "Make online room reservations easier.",
+        "Manage room availability in one place.",
+        "Reduce manual booking administration.",
+        "Keep guest and reservation information organised.",
+        "Support online payment collection.",
+        "Access important booking information from your dashboard."
+      ],
+      "visualTitle": "Your Hotel. One Smart Platform.",
+      "visualDescription": "Bring room management, reservations, guest information and administration together.",
+      "statOne": "Booking availability",
+      "statTwo": "Centralised management"
+    },
+    "steps": {
+      "eyebrow": "Simple Booking Workflow",
+      "heading": "How the Hotel Booking",
+      "highlight": "System Works.",
+      "description": "A convenient process for customers to reserve rooms and for your team to manage bookings.",
+      "one": {
+        "title": "Explore Rooms",
+        "description": "Customers browse room categories, view details and check available dates."
+      },
+      "two": {
+        "title": "Make a Reservation",
+        "description": "Customers select their stay dates, enter guest information and submit their booking."
+      },
+      "three": {
+        "title": "Complete Payment",
+        "description": "Customers can complete payment through the integrated payment gateway, where enabled."
+      },
+      "four": {
+        "title": "Manage Bookings",
+        "description": "Hotel administrators review reservations, manage room availability and update booking information."
+      }
+    },
+    "industries": {
+      "eyebrow": "Designed for Hospitality",
+      "title": "Solutions for",
+      "highlight": "Different Hotel Businesses.",
+      "description": "A flexible booking application for hospitality businesses of different sizes.",
+      "items": [
+        "Hotels and Resorts",
+        "Boutique Hotels",
+        "Guest Houses",
+        "Service Apartments",
+        "Homestays",
+        "Lodges and Inns"
+      ]
+    },
+    "cta": {
+      "eyebrow": "Let's Build Your Hotel Solution",
+      "title": "Ready to Simplify",
+      "highlight": "Your Hotel Management?",
+      "description": "Tell us about your hotel and booking requirements. Let's discuss a digital booking solution that works for your business.",
+      "contact": "Contact Our Team"
+    }
+  },
+
+    "ChatbotPage": {
+    "metaTitle": "Rule-Based Chatbot Development | KODIX Technologies",
+    "metaDescription": "Automate customer conversations with a rule-based chatbot. Get predefined answers, FAQ automation, lead collection and business communication solutions from KODIX Technologies.",
+    "hero": {
+      "eyebrow": "Smart Business Automation",
+      "title": "Automate Customer Conversations with a",
+      "highlight": "Rule-Based Chatbot",
+      "description": "Make customer communication easier with a chatbot that provides predefined answers, guides visitors through conversation flows and collects enquiries automatically. No AI integration required.",
+      "demoButton": "Book a Free Demo",
+      "exploreButton": "Explore Features",
+      "pointOne": "No AI API required",
+      "pointTwo": "Custom conversation flows",
+      "pointThree": "Easy to manage"
+    },
+    "preview": {
+      "botName": "KODIX Assistant",
+      "online": "Online",
+      "today": "TODAY",
+      "greeting": "Hello! Welcome to our website. How can we help you today?",
+      "userQuestion": "I want to know about your services.",
+      "botAnswer": "Sure! Please select a service below to learn more.",
+      "optionOne": "Website Development",
+      "optionTwo": "E-Commerce Solutions",
+      "optionThree": "Contact Our Team",
+      "inputPlaceholder": "Type your message...",
+      "powered": "Automated conversation preview",
+      "automationTitle": "Automated Replies",
+      "automationText": "Predefined conversation flow"
+    },
+    "intro": {
+      "eyebrow": "About Our Chatbot",
+      "title": "Simple Automation. Better Customer Communication.",
+      "description": "A rule-based chatbot follows predefined rules and conversation paths to answer common questions. Visitors can select options, find relevant information and submit enquiries without waiting for a team member. Your business stays accessible even outside working hours."
+    },
+    "features": {
+      "eyebrow": "Chatbot Features",
+      "title": "Everything You Need for Automated Conversations",
+      "description": "A practical chatbot solution designed to simplify customer interactions and reduce repetitive work.",
+      "items": {
+        "conversations": {
+          "title": "Predefined Conversations",
+          "description": "Create structured conversation flows with predefined messages and responses for common customer queries."
+        },
+        "faqs": {
+          "title": "FAQ Automation",
+          "description": "Provide instant answers to frequently asked questions about your business, services, policies and working hours."
+        },
+        "buttons": {
+          "title": "Interactive Buttons",
+          "description": "Guide visitors through conversations using clickable options, menus and predefined response buttons."
+        },
+        "leadForms": {
+          "title": "Lead Collection",
+          "description": "Collect customer names, phone numbers, email addresses and enquiry details through structured forms."
+        },
+        "products": {
+          "title": "Product & Service Information",
+          "description": "Help customers explore your products, services, pricing information and business details."
+        },
+        "management": {
+          "title": "Easy Chatbot Management",
+          "description": "Manage chatbot questions, answers and conversation options through a simple administration interface."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How It Works",
+      "title": "A Simple Four-Step Process",
+      "description": "Build a guided customer conversation without complex AI integration.",
+      "stepOne": {
+        "title": "Welcome Visitors",
+        "description": "The chatbot welcomes visitors and displays the available conversation options."
+      },
+      "stepTwo": {
+        "title": "Select an Option",
+        "description": "Customers select a predefined button based on their question or requirement."
+      },
+      "stepThree": {
+        "title": "Get an Answer",
+        "description": "The chatbot displays the corresponding predefined answer or the next conversation step."
+      },
+      "stepFour": {
+        "title": "Submit an Enquiry",
+        "description": "Customers can provide their contact information and send an enquiry to your business."
+      }
+    },
+    "benefits": {
+      "eyebrow": "Business Benefits",
+      "title": "Spend Less Time on Repetitive Questions",
+      "description": "Give your customers a convenient way to find information while helping your team focus on important business activities.",
+      "items": [
+        "Answer frequently asked questions automatically.",
+        "Provide consistent information to website visitors.",
+        "Collect customer enquiries and contact details.",
+        "Guide customers to relevant products and services.",
+        "Reduce repetitive manual communication.",
+        "Provide information outside regular business hours."
+      ],
+      "button": "Discuss Your Chatbot",
+      "visualOne": {
+        "title": "Consistent Responses",
+        "description": "Provide predefined answers for common questions."
+      },
+      "visualTwo": {
+        "title": "Organised Enquiries",
+        "description": "Collect and organise customer information."
+      },
+      "visualThree": {
+        "title": "Always Accessible",
+        "description": "Let visitors explore information at their convenience."
+      }
+    },
+    "industries": {
+      "eyebrow": "Who Can Use It?",
+      "title": "Suitable for Different Businesses",
+      "description": "A flexible solution for businesses that handle common customer questions and enquiries.",
+      "items": [
+        "Retail & E-Commerce",
+        "Hotels & Hospitality",
+        "Educational Institutions",
+        "Real Estate",
+        "Healthcare & Clinics",
+        "Professional Services"
+      ]
+    },
+    "cta": {
+      "eyebrow": "Let's Get Started",
+      "title": "Ready to Simplify Your Customer Communication?",
+      "description": "Let's build a rule-based chatbot that matches your business requirements and helps your customers find the information they need.",
+      "button": "Book Your Free Demo"
     }
   }
 }

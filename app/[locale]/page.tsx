@@ -7,6 +7,7 @@ import { Link } from "../../i18n/navigation";
 
 import Navbar from "./components/Navbar";
 import EcommerceSection from "./components/EcommerceSection";
+import Footer from "./components/Footer";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -547,78 +548,9 @@ export default async function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <div className="footer-brand">
-            <Link href="/" className="brand footer-logo">
-              <Image
-                src="/images/kodix-logo.png"
-                alt="KODIX Technologies"
-                width={190}
-                height={65}
-                priority
-                className="kodix-logo"
-              />
-            </Link>
+      
 
-            <p>
-              {t("footer.motto")}
-              <br />
-              {t("footer.description")}
-            </p>
-          </div>
-
-          <div className="footer-column">
-            <h4>{t("footer.explore")}</h4>
-
-            <Link href="#about">{t("footer.about")}</Link>
-            <Link href="#services">{t("footer.services")}</Link>
-            <Link href="#technology">{t("footer.technology")}</Link>
-            <Link href="#process">{t("footer.process")}</Link>
-          </div>
-
-          <div className="footer-column">
-            <h4>{t("footer.serviceTitle")}</h4>
-
-            <Link href="#services">
-              {t("footer.webDevelopment")}
-            </Link>
-
-            <Link href="#services">
-              {t("footer.webApplications")}
-            </Link>
-
-            <Link href="/ecommerce">
-              {t("footer.ecommerce")}
-            </Link>
-
-            <Link href="#services">
-              {t("footer.aiSolutions")}
-            </Link>
-          </div>
-
-          <div className="footer-column">
-            <h4>{t("footer.contact")}</h4>
-
-            <a href="mailto:hello@kodix.co.in">
-              hello@kodix.co.in
-            </a>
-
-            <Link href="/contact">
-              {t("footer.startProject")} ↗
-            </Link>
-          </div>
-        </div>
-
-        <div className="container footer-bottom">
-          <p>
-            © {new Date().getFullYear()} KODIX Technologies.{" "}
-            {t("footer.copyright")}
-          </p>
-
-          <p>{t("footer.motto")}</p>
-        </div>
-      </footer>
+      <Footer/>
     </main>
   );
 }

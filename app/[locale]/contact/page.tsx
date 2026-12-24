@@ -3,11 +3,14 @@
 
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "../../../i18n/navigation";
 import Navbar from "../components/Navbar";
 import "./ContactPage.css";
 
 export default function ContactPage() {
+  const t = useTranslations("ContactPage");
+
   const [formData, setFormData] = useState({
     name: "",
     business: "",
@@ -35,13 +38,10 @@ export default function ContactPage() {
     setLoading(true);
     setStatus("");
 
-    const accessKey =
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
     if (!accessKey) {
-      setStatus(
-        "Form configuration is missing. Please contact us directly by email."
-      );
+      setStatus(t("form.configurationError"));
       setLoading(false);
       return;
     }
@@ -76,7 +76,7 @@ export default function ContactPage() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || "Unable to submit your enquiry."
+          result.message || t("form.submitError")
         );
       }
 
@@ -94,7 +94,7 @@ export default function ContactPage() {
       setStatus(
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again."
+          : t("form.generalError")
       );
     } finally {
       setLoading(false);
@@ -113,30 +113,26 @@ export default function ContactPage() {
 
           <div className="contact-container contact-hero-content">
             <span className="contact-eyebrow">
-              LET'S START A CONVERSATION
+              {t("hero.eyebrow")}
             </span>
 
             <h1>
-              Have a project
+              {t("hero.headingStart")}
               <br />
-              in mind?
+              {t("hero.headingMiddle")}
               <br />
-              <span>Let's talk.</span>
+              <span>{t("hero.headingHighlight")}</span>
             </h1>
 
-            <p>
-              Whether you need a business website, an online store,
-              a web application or AI-powered automation, we're
-              ready to help bring your ideas to life.
-            </p>
+            <p>{t("hero.description")}</p>
 
             <div className="contact-hero-links">
               <a href="#contact-form" className="contact-primary-btn">
-                Send an Enquiry ↗
+                {t("hero.primaryButton")} ↗
               </a>
 
               <Link href="/ecommerce" className="contact-secondary-btn">
-                Explore E-Commerce →
+                {t("hero.secondaryButton")} →
               </Link>
             </div>
           </div>
@@ -145,22 +141,19 @@ export default function ContactPage() {
         {/* CONTACT CONTENT */}
         <section className="contact-main" id="contact-form">
           <div className="contact-container contact-grid">
+
             {/* LEFT INFORMATION */}
             <div className="contact-information">
               <span className="contact-label">
-                CONTACT INFORMATION
+                {t("information.label")}
               </span>
 
               <h2>
-                Let's build something
-                <span> great together.</span>
+                {t("information.headingStart")}
+                <span>{t("information.headingHighlight")}</span>
               </h2>
 
-              <p>
-                Tell us about your business and what you're looking
-                to achieve. We'll get back to you to discuss your
-                requirements.
-              </p>
+              <p>{t("information.description")}</p>
 
               <div className="contact-info-list">
                 <a
@@ -169,7 +162,7 @@ export default function ContactPage() {
                 >
                   <span className="contact-info-icon">@</span>
                   <div>
-                    <small>Email us</small>
+                    <small>{t("information.emailLabel")}</small>
                     <strong>hello@kodix.co.in</strong>
                   </div>
                   <span className="contact-info-arrow">↗</span>
@@ -183,7 +176,7 @@ export default function ContactPage() {
                 >
                   <span className="contact-info-icon">⌘</span>
                   <div>
-                    <small>Visit our website</small>
+                    <small>{t("information.websiteLabel")}</small>
                     <strong>www.kodix.co.in</strong>
                   </div>
                   <span className="contact-info-arrow">↗</span>
@@ -191,15 +184,15 @@ export default function ContactPage() {
               </div>
 
               <div className="contact-services-box">
-                <h3>How we can help</h3>
+                <h3>{t("information.servicesHeading")}</h3>
 
                 <ul>
-                  <li>Website Design & Development</li>
-                  <li>E-Commerce Development</li>
-                  <li>Web Application Development</li>
-                  <li>SEO & Digital Growth</li>
-                  <li>AI Chatbots & Automation</li>
-                  <li>Lead Generation Solutions</li>
+                  <li>{t("services.website")}</li>
+                  <li>{t("services.ecommerce")}</li>
+                  <li>{t("services.webApplication")}</li>
+                  <li>{t("services.seo")}</li>
+                  <li>{t("services.ai")}</li>
+                  <li>{t("services.leadGeneration")}</li>
                 </ul>
               </div>
             </div>
@@ -208,21 +201,19 @@ export default function ContactPage() {
             <div className="contact-form-card">
               <div className="contact-form-heading">
                 <span className="contact-label">
-                  PROJECT ENQUIRY
+                  {t("form.label")}
                 </span>
-                <h2>Tell us about your project.</h2>
-                <p>
-                  Fill in the details below and we'll be in touch.
-                </p>
+                <h2>{t("form.heading")}</h2>
+                <p>{t("form.description")}</p>
               </div>
 
               {status === "success" && (
                 <div className="contact-success" role="status">
                   <strong>
-                    Thank you for contacting KODIX!
+                    {t("form.successTitle")}
                   </strong>
                   <p>
-                    Your enquiry has been submitted successfully.
+                    {t("form.successDescription")}
                   </p>
                 </div>
               )}
@@ -246,12 +237,14 @@ export default function ContactPage() {
 
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label htmlFor="name">Your name *</label>
+                    <label htmlFor="name">
+                      {t("form.nameLabel")}
+                    </label>
                     <input
                       id="name"
                       name="name"
                       type="text"
-                      placeholder="Enter your name"
+                      placeholder={t("form.namePlaceholder")}
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -259,12 +252,14 @@ export default function ContactPage() {
                   </div>
 
                   <div className="contact-field">
-                    <label htmlFor="business">Business name</label>
+                    <label htmlFor="business">
+                      {t("form.businessLabel")}
+                    </label>
                     <input
                       id="business"
                       name="business"
                       type="text"
-                      placeholder="Your business name"
+                      placeholder={t("form.businessPlaceholder")}
                       value={formData.business}
                       onChange={handleChange}
                     />
@@ -273,12 +268,14 @@ export default function ContactPage() {
 
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label htmlFor="email">Email address</label>
+                    <label htmlFor="email">
+                      {t("form.emailLabel")}
+                    </label>
                     <input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="you@example.com"
+                      placeholder={t("form.emailPlaceholder")}
                       value={formData.email}
                       onChange={handleChange}
                       required={!formData.phone}
@@ -286,12 +283,14 @@ export default function ContactPage() {
                   </div>
 
                   <div className="contact-field">
-                    <label htmlFor="phone">Phone number</label>
+                    <label htmlFor="phone">
+                      {t("form.phoneLabel")}
+                    </label>
                     <input
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="Your contact number"
+                      placeholder={t("form.phonePlaceholder")}
                       value={formData.phone}
                       onChange={handleChange}
                       required={!formData.email}
@@ -301,7 +300,7 @@ export default function ContactPage() {
 
                 <div className="contact-field">
                   <label htmlFor="service">
-                    What do you need? *
+                    {t("form.serviceLabel")}
                   </label>
 
                   <select
@@ -311,37 +310,43 @@ export default function ContactPage() {
                     onChange={handleChange}
                     required
                   >
-                    <option value="">Select a service</option>
+                    <option value="">
+                      {t("form.servicePlaceholder")}
+                    </option>
                     <option value="Website Design & Development">
-                      Website Design & Development
+                      {t("services.website")}
                     </option>
                     <option value="E-Commerce Development">
-                      E-Commerce Development
+                      {t("services.ecommerce")}
                     </option>
                     <option value="Web Application Development">
-                      Web Application Development
+                      {t("services.webApplication")}
                     </option>
                     <option value="SEO & Digital Growth">
-                      SEO & Digital Growth
+                      {t("services.seo")}
                     </option>
                     <option value="AI Chatbot & Automation">
-                      AI Chatbot & Automation
+                      {t("services.ai")}
                     </option>
                     <option value="Lead Generation">
-                      Lead Generation
+                      {t("services.leadGeneration")}
                     </option>
-                    <option value="Other">Other</option>
+                    <option value="Other">
+                      {t("services.other")}
+                    </option>
                   </select>
                 </div>
 
                 <div className="contact-field">
-                  <label htmlFor="message">Project details *</label>
+                  <label htmlFor="message">
+                    {t("form.messageLabel")}
+                  </label>
 
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
-                    placeholder="Tell us about your requirements..."
+                    placeholder={t("form.messagePlaceholder")}
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -353,13 +358,14 @@ export default function ContactPage() {
                   className="contact-submit-btn"
                   disabled={loading}
                 >
-                  {loading ? "Submitting..." : "Send Enquiry"}
+                  {loading
+                    ? t("form.submitting")
+                    : t("form.submitButton")}
                   {!loading && <span>↗</span>}
                 </button>
 
                 <small className="contact-privacy">
-                  Your information will only be used to respond
-                  to your enquiry.
+                  {t("form.privacy")}
                 </small>
               </form>
             </div>
@@ -369,8 +375,8 @@ export default function ContactPage() {
         {/* BOTTOM CTA */}
         <section className="contact-bottom">
           <div className="contact-container">
-            <h2>Let's turn your idea into reality.</h2>
-            <p>Have questions? We're just an email away.</p>
+            <h2>{t("bottomCta.heading")}</h2>
+            <p>{t("bottomCta.description")}</p>
             <a href="mailto:hello@kodix.co.in">
               hello@kodix.co.in ↗
             </a>
