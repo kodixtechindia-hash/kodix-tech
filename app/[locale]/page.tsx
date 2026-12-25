@@ -75,6 +75,7 @@ export default async function Home() {
       title: t("services.items.0.title"),
       description: t("services.items.0.description"),
       tags: t.raw("services.items.0.tags") as string[],
+       href: "/services/ecommerce-solutions",
     },
     {
       number: "02",
@@ -82,6 +83,7 @@ export default async function Home() {
       title: t("services.items.1.title"),
       description: t("services.items.1.description"),
       tags: t.raw("services.items.1.tags") as string[],
+       href: "/services/website-design-development",
     },
     {
       number: "03",
@@ -369,14 +371,22 @@ export default async function Home() {
                   ))}
                 </div>
 
-                <Link
+                {/* <Link
                   href="#contact"
                   className="service-link"
                   aria-label={`${t("services.explore")}: ${service.title}`}
                 >
                   <span>{t("services.explore")}</span>
                   <span>↗</span>
-                </Link>
+                </Link> */}
+                <Link
+  href={service.href || "#contact"}
+  className="service-link"
+  aria-label={`${t("services.explore")}: ${service.title}`}
+>
+  <span>{t("services.explore")}</span>
+  <span>↗</span>
+</Link>
               </article>
             ))}
           </div>

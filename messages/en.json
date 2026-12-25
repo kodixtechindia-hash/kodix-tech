@@ -998,6 +998,292 @@
       "description": "Let's build a rule-based chatbot that matches your business requirements and helps your customers find the information they need.",
       "button": "Book Your Free Demo"
     }
+  },
+
+  "EcommerceSolutionsPage": {
+    "metaTitle": "E-Commerce Website Development Services | KODIX Technologies",
+    "metaDescription": "Build a powerful online store with KODIX Technologies. Explore custom e-commerce website development, product management, payment integration and admin dashboards.",
+    "hero": {
+      "eyebrow": "E-Commerce Development Solutions",
+      "title": "Build Your Online Store with",
+      "highlight": "Powerful E-Commerce Solutions",
+      "description": "Take your business online with a modern, responsive and feature-rich e-commerce website. We develop customised online shopping solutions that help businesses manage products, connect with customers and grow their online sales.",
+      "demoButton": "Discuss Your E-Commerce Project",
+      "exploreButton": "Explore Features",
+      "pointOne": "Customised Store Development",
+      "pointTwo": "Responsive Shopping Experience",
+      "pointThree": "Easy Store Management"
+    },
+    "preview": {
+      "eyebrow": "Online Shopping Experience",
+      "title": "Discover Our Collection",
+      "description": "A seamless shopping experience for your customers.",
+      "shopNow": "Shop Now",
+      "productOne": "Fashion",
+      "productTwo": "Footwear",
+      "productThree": "Accessories",
+      "storeFooter": "A sample e-commerce storefront preview",
+      "noteTitle": "Business Dashboard",
+      "noteDescription": "Manage your online store"
+    },
+    "intro": {
+      "eyebrow": "E-Commerce Website Development",
+      "title": "Everything Your Business Needs to Sell Online",
+      "description": "Your online store is more than a website. It is a digital platform where customers discover products, explore collections and complete purchases. KODIX Technologies builds e-commerce solutions with customer-friendly shopping experiences and practical management features for business owners."
+    },
+    "features": {
+      "eyebrow": "E-Commerce Features",
+      "title": "Complete Features for Your Online Store",
+      "description": "We build online shopping platforms with the essential tools to manage products, orders, customers and payments.",
+      "items": {
+        "responsive": {
+          "title": "Responsive Storefront",
+          "description": "Create a smooth shopping experience across desktops, tablets and mobile devices with responsive layouts."
+        },
+        "productManagement": {
+          "title": "Product Management",
+          "description": "Manage products, categories, images, descriptions, prices, stock and product variations."
+        },
+        "cart": {
+          "title": "Shopping Cart & Checkout",
+          "description": "Help customers add products to their cart, review orders and complete the checkout process."
+        },
+        "payments": {
+          "title": "Payment Integration",
+          "description": "Connect suitable payment gateways to support secure and convenient online transactions."
+        },
+        "admin": {
+          "title": "Admin Dashboard",
+          "description": "Manage products, orders, customers, inventory and store information from an administration panel."
+        },
+        "security": {
+          "title": "Security & Performance",
+          "description": "Build with appropriate security practices and performance-conscious development for a reliable store."
+        }
+      }
+    },
+    "platform": {
+      "eyebrow": "Two Connected Platforms",
+      "title": "Customer Website and Admin Dashboard",
+      "description": "An effective e-commerce solution needs a convenient shopping experience for customers and an easy management system for business owners.",
+      "customer": {
+        "title": "Customer Shopping Website",
+        "description": "Let customers browse products, explore categories, add items to their cart and place orders."
+      },
+      "admin": {
+        "title": "Store Administration Panel",
+        "description": "Manage products, categories, inventory, orders and customer information from one place."
+      },
+      "previewTitle": "Store Overview",
+      "previewStatus": "Sample Preview",
+      "statOne": "Products",
+      "statTwo": "Orders",
+      "statThree": "Customers",
+      "chartTitle": "Illustrative Store Activity",
+      "previewPointOne": "Product management",
+      "previewPointTwo": "Order management"
+    },
+    "process": {
+      "eyebrow": "Our Development Process",
+      "title": "From Business Idea to Online Store",
+      "description": "A structured process to turn your e-commerce requirements into a working online shopping platform.",
+      "steps": {
+        "discovery": {
+          "title": "Understand Requirements",
+          "description": "We understand your products, business model, target customers and store requirements."
+        },
+        "design": {
+          "title": "Design the Experience",
+          "description": "We plan the storefront, product pages and shopping experience around your brand."
+        },
+        "development": {
+          "title": "Develop Your Store",
+          "description": "We build the customer website, admin panel and required e-commerce functionality."
+        },
+        "launch": {
+          "title": "Test & Launch",
+          "description": "We test the important store workflows and prepare your website for launch."
+        }
+      }
+    },
+    "product": {
+      "eyebrow": "Our E-Commerce Product",
+      "title": "Explore the KODIX E-Commerce Application",
+      "description": "Looking for a ready-to-explore e-commerce application? Discover our KODIX E-Commerce Application, with a customer shopping website and an administration panel.",
+      "points": [
+        "Customer-facing online shopping website",
+        "Product and category management",
+        "Cart and order management",
+        "Admin dashboard",
+        "Business-focused e-commerce functionality"
+      ],
+      "button": "Explore Our E-Commerce Application",
+      "visualEyebrow": "KODIX Product",
+      "visualTitle": "E-Commerce Application",
+      "visualDescription": "Discover the product, its features and the shopping experience.",
+      "learnMore": "View Product Details"
+    },
+    "cta": {
+      "eyebrow": "Let's Build Your Online Store",
+      "title": "Ready to Take Your Business Online?",
+      "description": "Tell us about your products and business requirements. Let's discuss an e-commerce solution that fits your goals.",
+      "button": "Contact Our Team"
+    }
+  },
+    "WebsiteDevelopmentPage": {
+    "metaTitle": "Website Design & Development Services | KODIX Technologies",
+    "metaDescription": "Get professional website design and development services from KODIX Technologies. We build responsive, SEO-friendly business websites, landing pages and custom digital experiences.",
+    "hero": {
+      "eyebrow": "Website Design & Development",
+      "title": "Create a Powerful Online Presence with",
+      "highlight": "Modern Website Solutions",
+      "description": "Your website is the digital face of your business. We design and develop modern, responsive and user-friendly websites that showcase your brand, connect with customers and support business growth.",
+      "button": "Discuss Your Website Project",
+      "explore": "Explore Our Services",
+      "pointOne": "Responsive Website Design",
+      "pointTwo": "SEO-Friendly Development",
+      "pointThree": "Customised for Your Business"
+    },
+    "preview": {
+      "eyebrow": "Digital Experiences",
+      "title": "Build Your Business Online",
+      "description": "Professional websites designed around your business goals.",
+      "button": "Explore More",
+      "cardOne": "Modern Design",
+      "cardTwo": "Smart Solutions",
+      "cardThree": "Business Growth",
+      "noteTitle": "Responsive Design",
+      "noteDescription": "Designed for every screen"
+    },
+    "intro": {
+      "eyebrow": "Our Website Development Expertise",
+      "title": "Websites That Make Your Business Stand Out",
+      "description": "A professional website helps customers discover your business, understand your services and connect with your team. At KODIX Technologies, we combine thoughtful design and modern development technologies to create websites that are visually appealing, easy to use and aligned with your business objectives."
+    },
+    "features": {
+      "eyebrow": "Our Capabilities",
+      "title": "Everything Your Business Website Needs",
+      "description": "From the first design concept to the final website launch, we focus on the features that make your digital presence effective.",
+      "items": {
+        "responsive": {
+          "title": "Responsive Website Design",
+          "description": "Create consistent browsing experiences across desktops, tablets and smartphones with responsive layouts."
+        },
+        "uiux": {
+          "title": "UI & UX Design",
+          "description": "User-friendly layouts, clear navigation and thoughtful visual design that help visitors explore your website."
+        },
+        "seo": {
+          "title": "SEO-Friendly Development",
+          "description": "Build websites with search-friendly structure, metadata, semantic content and technical SEO considerations."
+        },
+        "performance": {
+          "title": "Website Performance",
+          "description": "Focus on optimised assets, efficient code and responsive page loading for a smoother browsing experience."
+        },
+        "cms": {
+          "title": "Content Management",
+          "description": "Manage website content, pages, images and updates through suitable content management solutions."
+        },
+        "maintenance": {
+          "title": "Website Support & Maintenance",
+          "description": "Keep your website updated and maintained with technical assistance and ongoing improvements."
+        }
+      }
+    },
+    "types": {
+      "eyebrow": "Website Solutions",
+      "title": "Different Websites for Different Business Needs",
+      "description": "We develop websites based on your business model, audience and online objectives.",
+      "items": [
+        {
+          "icon": "🏢",
+          "title": "Business Websites",
+          "description": "Professional websites to present your company, services, experience and contact information."
+        },
+        {
+          "icon": "🎯",
+          "title": "Landing Pages",
+          "description": "Focused landing pages designed to communicate an offer and encourage customer enquiries."
+        },
+        {
+          "icon": "🛍️",
+          "title": "E-Commerce Websites",
+          "description": "Online shopping websites with product listings, carts, checkout and store management."
+        },
+        {
+          "icon": "🏨",
+          "title": "Hotel & Hospitality Websites",
+          "description": "Hospitality websites that showcase rooms, facilities, experiences and booking options."
+        },
+        {
+          "icon": "✍️",
+          "title": "Blogs & Content Websites",
+          "description": "Content-focused websites to publish articles, news, updates and useful business information."
+        },
+        {
+          "icon": "💼",
+          "title": "Portfolio Websites",
+          "description": "Personal and professional portfolios to showcase projects, skills and achievements."
+        }
+      ]
+    },
+    "technology": {
+      "eyebrow": "Technologies We Use",
+      "title": "Built with Modern Web Technologies",
+      "description": "We select suitable technologies based on your website requirements, functionality, scalability and maintenance needs.",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "Angular",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PHP",
+        "MySQL",
+        "WordPress",
+        "Tailwind CSS"
+      ]
+    },
+    "process": {
+      "eyebrow": "Our Development Process",
+      "title": "From Concept to Website Launch",
+      "description": "A clear development process helps us understand your needs and deliver a website that supports your business.",
+      "steps": {
+        "discovery": {
+          "title": "Understand Your Business",
+          "description": "We discuss your business, target audience, goals, content and website requirements."
+        },
+        "planning": {
+          "title": "Plan the Website",
+          "description": "We organise the website structure, pages, content sections and required functionality."
+        },
+        "design": {
+          "title": "Design the Experience",
+          "description": "We create the visual layout and user experience to reflect your brand identity."
+        },
+        "development": {
+          "title": "Develop the Website",
+          "description": "We build the website with the selected technologies and agreed functionality."
+        },
+        "testing": {
+          "title": "Test & Optimise",
+          "description": "We check responsive layouts, links, forms, functionality and website performance."
+        },
+        "launch": {
+          "title": "Launch Your Website",
+          "description": "We prepare the website for deployment and help make your online presence available."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let's Build Your Website",
+      "title": "Ready to Take Your Business Online?",
+      "description": "Tell us about your business and website requirements. Let's create a professional online presence that works towards your goals.",
+      "button": "Contact Our Team"
+    }
   }
 }
 
