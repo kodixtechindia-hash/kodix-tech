@@ -91,6 +91,7 @@ export default async function Home() {
       title: t("services.items.2.title"),
       description: t("services.items.2.description"),
       tags: t.raw("services.items.2.tags") as string[],
+       href: "/services/web-application-development",
     },
     {
       number: "04",
@@ -98,6 +99,7 @@ export default async function Home() {
       title: t("services.items.3.title"),
       description: t("services.items.3.description"),
       tags: t.raw("services.items.3.tags") as string[],
+        href: "/services/ai-smart-automation",
     },
     {
       number: "05",
@@ -105,6 +107,7 @@ export default async function Home() {
       title: t("services.items.4.title"),
       description: t("services.items.4.description"),
       tags: t.raw("services.items.4.tags") as string[],
+        href: "/services/lead-generation",
     },
     {
       number: "06",
@@ -112,6 +115,7 @@ export default async function Home() {
       title: t("services.items.5.title"),
       description: t("services.items.5.description"),
       tags: t.raw("services.items.5.tags") as string[],
+       href: "/services/digital-transformation",
     },
   ];
 

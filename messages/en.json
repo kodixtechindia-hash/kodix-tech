@@ -1284,6 +1284,776 @@
       "description": "Tell us about your business and website requirements. Let's create a professional online presence that works towards your goals.",
       "button": "Contact Our Team"
     }
+  },
+    "WebApplicationPage": {
+    "metaTitle": "Web Application Development Services | KODIX Technologies",
+    "metaDescription": "KODIX Technologies builds custom, secure and scalable web applications to streamline business operations and improve customer experiences.",
+    "hero": {
+      "eyebrow": "Web Application Development",
+      "title": "Power Your Business With",
+      "highlight": "Smart Web Applications",
+      "description": "We develop custom web applications that simplify business operations, connect your systems and help your business grow with technology.",
+      "button": "Discuss Your Project",
+      "explore": "Explore Our Solutions",
+      "pointOne": "Custom-built solutions",
+      "pointTwo": "Secure architecture",
+      "pointThree": "Scalable technology"
+    },
+    "preview": {
+      "eyebrow": "Application Overview",
+      "title": "Business Dashboard",
+      "description": "Manage your business from one place.",
+      "cardOne": "Total Users",
+      "cardTwo": "Active Projects",
+      "panelTitle": "Performance Overview",
+      "status": "System Operational",
+      "note": "Illustrative dashboard preview",
+      "floatingTitle": "Built for your workflow",
+      "floatingDescription": "Designed around your business"
+    },
+    "intro": {
+      "eyebrow": "Custom Digital Solutions",
+      "title": "Applications That",
+      "highlight": "Work For Your Business",
+      "description": "Every business has different workflows, requirements and goals. Ready-made software may not always provide the flexibility you need.",
+      "descriptionTwo": "KODIX develops tailored web applications with the features, integrations and architecture your business needs to operate efficiently."
+    },
+    "features": {
+      "eyebrow": "What We Build",
+      "title": "Powerful Features.",
+      "highlight": "Practical Solutions.",
+      "description": "We combine thoughtful design and reliable technology to build applications that solve real business challenges.",
+      "items": {
+        "custom": {
+          "title": "Custom Functionality",
+          "description": "Business-specific features, workflows and modules designed around your requirements."
+        },
+        "database": {
+          "title": "Database Management",
+          "description": "Structured data storage and management to keep your business information organised."
+        },
+        "authentication": {
+          "title": "User Authentication",
+          "description": "Secure login, role-based access and permission management for different users."
+        },
+        "api": {
+          "title": "API Integrations",
+          "description": "Connect your application with payment gateways, third-party platforms and external services."
+        },
+        "responsive": {
+          "title": "Responsive Experience",
+          "description": "Applications designed to work smoothly across desktops, tablets and mobile devices."
+        },
+        "scalable": {
+          "title": "Scalable Architecture",
+          "description": "Flexible application structures that can evolve as your business and requirements grow."
+        }
+      }
+    },
+    "types": {
+      "eyebrow": "Application Solutions",
+      "title": "Web Applications",
+      "highlight": "For Different Business Needs",
+      "description": "From internal business tools to customer-facing platforms, we develop applications for different industries and workflows.",
+      "items": [
+        {
+          "icon": "📊",
+          "title": "Business Management Systems",
+          "description": "Manage daily operations, employees, records and business activities through a centralised application."
+        },
+        {
+          "icon": "📅",
+          "title": "Booking & Reservation Systems",
+          "description": "Manage availability, bookings, customer information and reservation workflows."
+        },
+        {
+          "icon": "🛒",
+          "title": "E-Commerce Applications",
+          "description": "Build online shopping experiences with product catalogues, cart, checkout and order management."
+        },
+        {
+          "icon": "👥",
+          "title": "Customer Portals",
+          "description": "Give customers a dedicated space to access services, manage accounts and track requests."
+        },
+        {
+          "icon": "📦",
+          "title": "Inventory Management Systems",
+          "description": "Track products, stock levels, suppliers and inventory operations in one place."
+        },
+        {
+          "icon": "📈",
+          "title": "Admin & Reporting Dashboards",
+          "description": "Monitor business performance with reports, data summaries and administrative controls."
+        }
+      ]
+    },
+   "technology": {
+  "eyebrow": "Our Technology Stack",
+  "title": "Built With",
+  "highlight": "Modern Technologies",
+  "description": "We select suitable frontend, backend and database technologies based on your application's requirements, performance needs and future growth.",
+  "button": "Discuss Your Technology Requirements",
+  "items": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "Angular",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PHP",
+    "MySQL",
+    "MongoDB",
+    "Tailwind CSS"
+  ]
+},
+    "process": {
+      "eyebrow": "Our Development Approach",
+      "title": "From Idea",
+      "highlight": "To Application",
+      "description": "A structured development process helps us build reliable applications with clear goals and milestones.",
+      "steps": {
+        "discovery": {
+          "title": "Requirement Discovery",
+          "description": "Understand your business, users, challenges and application requirements."
+        },
+        "architecture": {
+          "title": "Planning & Architecture",
+          "description": "Define the application structure, database design, technology stack and project scope."
+        },
+        "design": {
+          "title": "UI & UX Design",
+          "description": "Create intuitive interfaces and user journeys for a clear application experience."
+        },
+        "development": {
+          "title": "Application Development",
+          "description": "Build frontend, backend, database functionality and required integrations."
+        },
+        "testing": {
+          "title": "Testing & Quality",
+          "description": "Test functionality, responsiveness, security and application performance."
+        },
+        "deployment": {
+          "title": "Deployment & Support",
+          "description": "Launch the application and provide support for improvements and maintenance."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let's Build Something Useful",
+      "title": "Have an Application",
+      "highlight": "Idea in Mind?",
+      "description": "Tell us about your business requirements. Let's discuss how a custom web application can help your business work smarter.",
+      "button": "Start Your Project"
+    }
+  },
+   "AISmartAutomationPage": {
+    "metaTitle": "AI & Smart Automation Services | KODIX Technologies",
+    "metaDescription": "Explore AI chatbot development, lead generation automation, intelligent workflows and AI-powered business solutions from KODIX Technologies.",
+    "hero": {
+      "eyebrow": "AI & Smart Automation",
+      "title": "Make Your Business",
+      "highlight": "Smarter With AI",
+      "description": "Transform the way your business works with intelligent automation, AI-powered chatbots and connected digital workflows. We build practical AI solutions around your business needs.",
+      "button": "Discuss Your AI Project",
+      "explore": "Explore AI Solutions",
+      "pointOne": "Intelligent automation",
+      "pointTwo": "Business-focused AI",
+      "pointThree": "Connected workflows"
+    },
+    "preview": {
+      "windowTitle": "KODIX AI Assistant",
+      "live": "Concept Preview",
+      "eyebrow": "AI Interaction",
+      "title": "Business AI Assistant",
+      "userLabel": "Customer",
+      "userMessage": "I would like to know more about your services.",
+      "assistantLabel": "AI Assistant",
+      "response": "Welcome! I can help you explore our services, understand available solutions and connect with our team.",
+      "tagOne": "Service Information",
+      "tagTwo": "Lead Capture",
+      "workflowTitle": "Example Automation Workflow",
+      "stepOne": "Customer",
+      "stepTwo": "AI Response",
+      "stepThree": "Follow-up",
+      "floatingTitle": "Smart business solutions",
+      "floatingDescription": "Automation designed around your needs"
+    },
+    "intro": {
+      "eyebrow": "Intelligent Digital Solutions",
+      "title": "Less Manual Work.",
+      "highlight": "More Business Possibilities.",
+      "description": "Businesses spend valuable time handling repetitive tasks, answering common questions and managing disconnected processes.",
+      "descriptionTwo": "KODIX helps businesses use AI and automation to streamline these activities, improve customer interactions and create more efficient workflows."
+    },
+    "solutions": {
+      "eyebrow": "Our Capabilities",
+      "title": "AI Solutions That",
+      "highlight": "Help Businesses Grow",
+      "description": "We develop practical AI and automation solutions that support your operations, customer engagement and business growth.",
+      "items": {
+        "chatbots": {
+          "title": "AI Chatbot Development",
+          "description": "Build AI assistants that understand customer questions and provide relevant responses using your business information."
+        },
+        "leadGeneration": {
+          "title": "Lead Generation Automation",
+          "description": "Capture enquiries, collect customer details and organise potential leads through automated workflows."
+        },
+        "workflow": {
+          "title": "Workflow Automation",
+          "description": "Automate repetitive business activities, notifications, data transfers and routine processes."
+        },
+        "customerSupport": {
+          "title": "Customer Support Automation",
+          "description": "Help customers get answers to common questions and guide them towards the right information or support channel."
+        },
+        "integration": {
+          "title": "AI & API Integration",
+          "description": "Connect AI capabilities with websites, databases, business applications and third-party services."
+        },
+        "analytics": {
+          "title": "Business Data & Insights",
+          "description": "Organise business information and use AI-assisted analysis to support reporting and decision-making."
+        }
+      }
+    },
+    "useCases": {
+      "eyebrow": "Where AI Can Help",
+      "title": "Automation Across",
+      "highlight": "Your Business",
+      "description": "Explore different ways AI and automation can support everyday business activities.",
+      "items": [
+        {
+          "icon": "🛍️",
+          "title": "E-Commerce Automation",
+          "description": "Support product enquiries, customer questions, order updates and shopping assistance."
+        },
+        {
+          "icon": "🏨",
+          "title": "Hotel & Hospitality",
+          "description": "Assist with guest enquiries, room information, booking questions and customer communication."
+        },
+        {
+          "icon": "📩",
+          "title": "Enquiry Management",
+          "description": "Capture website enquiries, organise lead information and support timely follow-ups."
+        },
+        {
+          "icon": "🏢",
+          "title": "Business Operations",
+          "description": "Automate routine internal tasks, notifications, data handling and repetitive workflows."
+        },
+        {
+          "icon": "🎧",
+          "title": "Customer Service",
+          "description": "Provide automated responses to frequently asked questions and guide customers to relevant resources."
+        },
+        {
+          "icon": "📊",
+          "title": "Business Reporting",
+          "description": "Bring information together and assist teams with summaries, reports and business insights."
+        }
+      ]
+    },
+    "benefits": {
+      "eyebrow": "Business Benefits",
+      "title": "Work Smarter With",
+      "highlight": "Intelligent Automation",
+      "description": "AI and automation can help your team focus on important work while routine processes are handled more efficiently.",
+      "items": [
+        "Reduce repetitive manual tasks",
+        "Improve customer response workflows",
+        "Organise and capture business enquiries",
+        "Connect existing tools and applications",
+        "Make business information easier to access",
+        "Build workflows that can grow with your business"
+      ],
+      "button": "Explore Your AI Opportunities",
+      "visualTitle": "Intelligent Business",
+      "visualDescription": "AI-powered tools and connected workflows",
+      "visualOne": "AI Assistance",
+      "visualOneDesc": "Relevant customer responses",
+      "visualTwo": "Automation",
+      "visualTwoDesc": "Connected business processes"
+    },
+    "technology": {
+      "eyebrow": "Our Technology Stack",
+      "title": "Powered By",
+      "highlight": "Modern AI Technologies",
+      "description": "We choose suitable AI models, backend technologies, databases and integrations based on your project requirements, data and budget.",
+      "button": "Discuss Your AI Requirements",
+      "items": [
+        "Google Gemini",
+        "Node.js",
+        "TypeScript",
+        "Python",
+        "PHP",
+        "MySQL",
+        "MongoDB",
+        "Firebase",
+        "REST APIs",
+        "Vector Databases",
+        "RAG",
+        "Cloud Services"
+      ]
+    },
+    "process": {
+      "eyebrow": "Our Development Process",
+      "title": "From Business Challenge",
+      "highlight": "To Smart Automation",
+      "description": "We follow a structured approach to understand your requirements and develop useful AI-powered solutions.",
+      "steps": {
+        "discovery": {
+          "title": "Understand Your Business",
+          "description": "Identify your business challenges, repetitive tasks, customer needs and automation opportunities."
+        },
+        "strategy": {
+          "title": "AI Strategy & Planning",
+          "description": "Choose suitable AI capabilities, data sources, integrations and workflow requirements."
+        },
+        "development": {
+          "title": "AI Solution Development",
+          "description": "Develop the AI assistant, automation logic, backend services and required application features."
+        },
+        "integration": {
+          "title": "System Integration",
+          "description": "Connect the solution with your website, database, business tools and external services."
+        },
+        "testing": {
+          "title": "Testing & Validation",
+          "description": "Evaluate responses, workflows, security and reliability against the agreed requirements."
+        },
+        "optimization": {
+          "title": "Deployment & Improvement",
+          "description": "Deploy the solution, monitor its performance and improve it based on business feedback."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let's Explore What's Possible",
+      "title": "Ready to Make Your Business",
+      "highlight": "Smarter With AI?",
+      "description": "Tell us about your business challenges and ideas. Let's explore how AI and smart automation can support your next stage of growth.",
+      "button": "Start Your AI Project"
+    }
+  },
+
+   "LeadGenerationPage": {
+    "metaTitle": "Lead Generation Services | KODIX Technologies",
+    "metaDescription": "Generate and manage business enquiries with landing pages, lead capture forms, CRM integration, automated follow-ups and lead tracking from KODIX Technologies.",
+    "hero": {
+      "eyebrow": "Lead Generation Solutions",
+      "title": "Turn More Visitors Into",
+      "highlight": "Business Opportunities",
+      "description": "Attract potential customers, capture enquiries and manage leads with effective digital strategies and automated lead generation systems.",
+      "button": "Discuss Your Lead Generation Project",
+      "explore": "Explore Our Solutions",
+      "pointOne": "Targeted lead capture",
+      "pointTwo": "Organised lead management",
+      "pointThree": "Automated follow-ups"
+    },
+    "preview": {
+      "windowTitle": "KODIX Lead Dashboard",
+      "eyebrow": "Lead Management",
+      "title": "Campaign Overview",
+      "metricOne": "Total Enquiries",
+      "metricTwo": "Qualified Leads",
+      "panelTitle": "Recent Enquiries",
+      "panelLabel": "Sample Data",
+      "leadOne": "Alex Kumar",
+      "sourceOne": "Website Form",
+      "leadTwo": "Riya Sharma",
+      "sourceTwo": "Landing Page",
+      "leadThree": "Michael Peter",
+      "sourceThree": "Campaign",
+      "new": "New",
+      "contacted": "Contacted",
+      "qualified": "Qualified",
+      "footerStatus": "Lead tracking preview",
+      "footerNote": "Illustrative dashboard",
+      "floatingTitle": "Every enquiry matters",
+      "floatingDescription": "Capture and organise your leads"
+    },
+    "intro": {
+      "eyebrow": "Grow Your Customer Pipeline",
+      "title": "Find Potential Customers.",
+      "highlight": "Build Better Connections.",
+      "description": "Getting visitors to your website is only the first step. Businesses also need an effective way to turn visitor interest into genuine enquiries.",
+      "descriptionTwo": "KODIX builds lead generation solutions that help attract prospects, capture their details, organise enquiries and support consistent follow-up."
+    },
+    "features": {
+      "eyebrow": "Our Capabilities",
+      "title": "A Complete Lead Generation",
+      "highlight": "System",
+      "description": "We combine conversion-focused pages, enquiry capture and lead management tools to help your business manage its sales pipeline.",
+      "items": {
+        "landingPages": {
+          "title": "Landing Page Development",
+          "description": "Create focused landing pages that communicate your offer clearly and encourage visitors to enquire."
+        },
+        "forms": {
+          "title": "Lead Capture Forms",
+          "description": "Collect customer details through enquiry forms, contact forms and campaign-specific forms."
+        },
+        "qualification": {
+          "title": "Lead Qualification",
+          "description": "Organise enquiries based on customer requirements, interests and readiness for follow-up."
+        },
+        "crm": {
+          "title": "CRM Integration",
+          "description": "Connect lead forms with CRM platforms or your existing business systems to manage enquiries."
+        },
+        "followUps": {
+          "title": "Automated Follow-ups",
+          "description": "Set up email notifications and follow-up workflows to help your team respond to enquiries promptly."
+        },
+        "analytics": {
+          "title": "Lead Tracking & Analytics",
+          "description": "Monitor lead sources, campaign activity and enquiry trends through reporting dashboards."
+        }
+      }
+    },
+    "solutions": {
+      "eyebrow": "Lead Generation Services",
+      "title": "Solutions For",
+      "highlight": "Every Customer Journey",
+      "description": "Build a connected process that helps potential customers discover your business, make enquiries and move towards a purchase.",
+      "items": [
+        {
+          "icon": "🎯",
+          "title": "Digital Campaign Landing Pages",
+          "description": "Dedicated pages for marketing campaigns, promotions and service enquiries."
+        },
+        {
+          "icon": "📥",
+          "title": "Website Enquiry Capture",
+          "description": "Capture potential customer details from website forms and service enquiry sections."
+        },
+        {
+          "icon": "📧",
+          "title": "Email Marketing Integration",
+          "description": "Connect enquiry forms with email marketing tools to organise contacts and support follow-up campaigns."
+        },
+        {
+          "icon": "🤖",
+          "title": "AI-Assisted Lead Capture",
+          "description": "Use chatbots to answer initial questions, collect enquiry details and guide visitors towards the next step."
+        },
+        {
+          "icon": "📊",
+          "title": "CRM & Lead Management",
+          "description": "Organise enquiries, track lead status and manage customer communication from a central system."
+        },
+        {
+          "icon": "📱",
+          "title": "Multi-Channel Enquiries",
+          "description": "Bring enquiries from websites, campaigns and supported communication channels into an organised workflow."
+        }
+      ]
+    },
+    "workflow": {
+      "eyebrow": "How Lead Generation Works",
+      "title": "From First Visit",
+      "highlight": "To Customer Enquiry",
+      "description": "A clear lead generation workflow helps your team capture, organise and follow up with potential customers.",
+      "steps": {
+        "capture": {
+          "title": "Attract & Capture",
+          "description": "Visitors discover your business and submit their details through landing pages or enquiry forms."
+        },
+        "qualify": {
+          "title": "Understand & Qualify",
+          "description": "Review enquiry details and identify the customer's requirements and level of interest."
+        },
+        "organize": {
+          "title": "Organise Leads",
+          "description": "Store enquiry details, assign lead status and make information accessible to your team."
+        },
+        "followUp": {
+          "title": "Follow Up",
+          "description": "Contact potential customers, share relevant information and track the next steps."
+        }
+      }
+    },
+    "benefits": {
+      "eyebrow": "Business Benefits",
+      "title": "Build A More Organised",
+      "highlight": "Sales Pipeline",
+      "description": "A structured lead generation system helps your team manage enquiries consistently and understand where potential customers come from.",
+      "items": [
+        "Capture enquiries from your website and campaigns",
+        "Keep customer information organised",
+        "Respond to potential customers more consistently",
+        "Track enquiry sources and lead status",
+        "Connect forms with existing business tools",
+        "Understand campaign and lead performance"
+      ],
+      "button": "Plan Your Lead Generation System",
+      "visualTitle": "Lead Management",
+      "visualDescription": "From enquiry capture to customer follow-up",
+      "visualOne": "Lead Capture",
+      "visualOneDesc": "Collect customer enquiries",
+      "visualTwo": "Lead Tracking",
+      "visualTwoDesc": "Monitor enquiry progress"
+    },
+    "technology": {
+      "eyebrow": "Technology & Integrations",
+      "title": "Connected Tools For",
+      "highlight": "Better Lead Management",
+      "description": "We select suitable technologies and integrations based on your business workflow, campaign requirements and existing systems.",
+      "button": "Discuss Your Integration Requirements",
+      "items": [
+        "Next.js",
+        "Angular",
+        "React",
+        "Node.js",
+        "PHP",
+        "MySQL",
+        "MongoDB",
+        "Google Analytics",
+        "REST APIs",
+        "Email Integration",
+        "CRM Integration",
+        "AI Chatbots"
+      ]
+    },
+    "process": {
+      "eyebrow": "Our Development Process",
+      "title": "From Strategy",
+      "highlight": "To Measurable Progress",
+      "description": "We plan and build your lead generation system around your audience, business goals and sales process.",
+      "steps": {
+        "discovery": {
+          "title": "Business Discovery",
+          "description": "Understand your services, target audience, customer journey and lead generation goals."
+        },
+        "strategy": {
+          "title": "Lead Strategy",
+          "description": "Plan landing pages, enquiry forms, campaign sources and lead management workflows."
+        },
+        "campaign": {
+          "title": "Campaign Setup",
+          "description": "Develop landing pages and configure the forms and tracking required for your campaigns."
+        },
+        "capture": {
+          "title": "Lead Capture Setup",
+          "description": "Connect enquiry forms, databases, notifications and relevant business systems."
+        },
+        "nurturing": {
+          "title": "Follow-up Workflows",
+          "description": "Configure notifications, lead assignments and follow-up processes for your team."
+        },
+        "optimization": {
+          "title": "Monitoring & Improvement",
+          "description": "Review campaign performance and improve the lead generation experience over time."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Let's Grow Your Business",
+      "title": "Ready To Generate",
+      "highlight": "More Quality Enquiries?",
+      "description": "Tell us about your business, target customers and growth goals. Let's create a lead generation solution that supports your sales process.",
+      "button": "Start Your Lead Generation Project"
+    }
+  },
+  "DigitalTransformationPage": {
+    "metaTitle": "Digital Transformation Services | KODIX Technologies",
+    "metaDescription": "Modernise your business with digital transformation, workflow automation, system integration, cloud solutions and data-driven business applications from KODIX Technologies.",
+    "hero": {
+      "eyebrow": "Digital Transformation",
+      "title": "Transform Your Business",
+      "highlight": "For The Digital Future",
+      "description": "Modernise the way your business operates with connected digital platforms, smarter workflows and technology solutions designed around your goals.",
+      "button": "Discuss Your Transformation",
+      "explore": "Explore Our Solutions",
+      "pointOne": "Modern business systems",
+      "pointTwo": "Connected digital workflows",
+      "pointThree": "Technology-led growth"
+    },
+    "preview": {
+      "windowTitle": "KODIX Digital Operations",
+      "eyebrow": "Digital Operations",
+      "title": "Business Technology Overview",
+      "metricOne": "Connected Systems",
+      "metricOneNote": "Integrated platforms",
+      "metricTwo": "Availability",
+      "metricTwoNote": "Cloud-ready services",
+      "panelTitle": "Connected Business Systems",
+      "panelLabel": "Illustrative Preview",
+      "systemOne": "Business Applications",
+      "systemOneDesc": "Digital platforms and services",
+      "systemTwo": "Data & Reporting",
+      "systemTwoDesc": "Centralised business information",
+      "systemThree": "Workflow Automation",
+      "systemThreeDesc": "Connected operational processes",
+      "connected": "Connected",
+      "active": "Active",
+      "footerStatus": "System overview preview",
+      "footerNote": "Illustrative dashboard",
+      "floatingTitle": "One connected business",
+      "floatingDescription": "Technology working together"
+    },
+    "intro": {
+      "eyebrow": "Modernise Your Business",
+      "title": "Move Beyond Traditional",
+      "highlight": "Ways Of Working",
+      "description": "As businesses grow, disconnected tools, manual processes and outdated systems can make everyday operations harder to manage.",
+      "descriptionTwo": "KODIX helps businesses identify opportunities to modernise their technology, connect important systems and improve the way teams work through practical digital solutions."
+    },
+    "features": {
+      "eyebrow": "Our Capabilities",
+      "title": "Build A More Connected",
+      "highlight": "Digital Business",
+      "description": "We bring together the systems, platforms and processes your business needs to work more efficiently.",
+      "items": {
+        "process": {
+          "title": "Business Process Automation",
+          "description": "Reduce repetitive manual work by digitising routine tasks, approvals, notifications and business workflows."
+        },
+        "platforms": {
+          "title": "Digital Platform Development",
+          "description": "Build websites, web applications and business platforms that support your digital operations."
+        },
+        "integration": {
+          "title": "System Integration",
+          "description": "Connect existing applications, databases and third-party services to improve information flow."
+        },
+        "cloud": {
+          "title": "Cloud-Based Solutions",
+          "description": "Adopt suitable cloud services and hosting solutions to support accessibility and business growth."
+        },
+        "data": {
+          "title": "Data & Reporting",
+          "description": "Organise business information and create reporting solutions that help teams understand operations."
+        },
+        "security": {
+          "title": "Security & Access Management",
+          "description": "Implement appropriate authentication, access controls and data protection practices."
+        }
+      }
+    },
+    "solutions": {
+      "eyebrow": "Digital Transformation Solutions",
+      "title": "Technology That Supports",
+      "highlight": "Your Business Goals",
+      "description": "Choose and combine digital solutions based on your current challenges, business requirements and future plans.",
+      "items": [
+        {
+          "icon": "💻",
+          "title": "Custom Business Applications",
+          "description": "Replace disconnected manual processes with applications designed around your business operations."
+        },
+        {
+          "icon": "🔄",
+          "title": "Workflow Digitisation",
+          "description": "Move routine activities, approvals and internal processes into structured digital workflows."
+        },
+        {
+          "icon": "🔗",
+          "title": "Application Integration",
+          "description": "Connect business platforms and services to reduce duplicated work and disconnected information."
+        },
+        {
+          "icon": "☁️",
+          "title": "Cloud Adoption",
+          "description": "Modernise hosting and infrastructure with cloud solutions suitable for your application requirements."
+        },
+        {
+          "icon": "🤖",
+          "title": "AI & Intelligent Automation",
+          "description": "Introduce AI assistants and automation where they can support customer interactions and business processes."
+        },
+        {
+          "icon": "📊",
+          "title": "Data Management & Insights",
+          "description": "Improve access to business information with structured databases, reporting and analytics."
+        }
+      ]
+    },
+    "journey": {
+      "eyebrow": "Your Digital Transformation Journey",
+      "title": "Build A Business That",
+      "highlight": "Is Ready For What's Next",
+      "description": "Digital transformation is not just about adopting new software. It is about improving the way your people, processes and technology work together.",
+      "items": [
+        "Identify outdated or disconnected business processes",
+        "Choose technology that solves real operational challenges",
+        "Connect applications and business information",
+        "Improve collaboration and access to information",
+        "Create a foundation for future digital improvements"
+      ],
+      "button": "Plan Your Digital Transformation",
+      "visualTitle": "Connected Business",
+      "visualDescription": "People, processes and technology working together",
+      "visualOne": "Digital Platforms",
+      "visualOneDesc": "Modern business applications",
+      "visualTwo": "System Integration",
+      "visualTwoDesc": "Connected workflows and data"
+    },
+    "technology": {
+      "eyebrow": "Technology & Platforms",
+      "title": "Built With The Right",
+      "highlight": "Digital Technologies",
+      "description": "We select technologies based on your existing systems, business requirements, integration needs and long-term plans.",
+      "button": "Discuss Your Technology Requirements",
+      "items": [
+        "Next.js",
+        "React",
+        "Angular",
+        "TypeScript",
+        "Node.js",
+        "PHP",
+        "MySQL",
+        "MongoDB",
+        "Firebase",
+        "REST APIs",
+        "Google Cloud",
+        "Cloud Hosting"
+      ]
+    },
+    "process": {
+      "eyebrow": "Our Transformation Approach",
+      "title": "A Clear Path",
+      "highlight": "To Digital Progress",
+      "description": "We take a practical, step-by-step approach to understanding your business and implementing suitable digital solutions.",
+      "steps": {
+        "assessment": {
+          "title": "Business Assessment",
+          "description": "Review existing systems, workflows, challenges and opportunities for improvement."
+        },
+        "strategy": {
+          "title": "Digital Strategy",
+          "description": "Define transformation priorities and identify technologies that support your business goals."
+        },
+        "planning": {
+          "title": "Solution Planning",
+          "description": "Plan application requirements, system architecture, integrations and implementation stages."
+        },
+        "implementation": {
+          "title": "Implementation",
+          "description": "Develop, configure and integrate the digital solutions selected for your business."
+        },
+        "adoption": {
+          "title": "Testing & Adoption",
+          "description": "Validate the solutions and help your team transition to the improved digital workflows."
+        },
+        "improvement": {
+          "title": "Continuous Improvement",
+          "description": "Review performance, gather feedback and identify opportunities for further improvements."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Take The Next Digital Step",
+      "title": "Ready To Modernise",
+      "highlight": "Your Business?",
+      "description": "Tell us about your current systems, business challenges and future goals. Let's plan practical digital improvements for your organisation.",
+      "button": "Start Your Transformation"
+    }
   }
 }
 

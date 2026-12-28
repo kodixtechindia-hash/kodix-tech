@@ -47,7 +47,7 @@ export default async function EcommercePage() {
 
   const customerFeatures = t.raw("customerFeatures") as Feature[];
   const adminFeatures = t.raw("adminFeatures") as Feature[];
-  const technologies = t.raw("technologies") as string[];
+  const technologies = (t.raw("technology.items") || []) as string[];
   const workflowSteps = t.raw("workflowSteps") as string[];
 
   return (
