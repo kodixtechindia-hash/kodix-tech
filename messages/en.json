@@ -420,12 +420,22 @@
       "Receive confirmation",
       "Track order status"
     ],
-    "technology": {
-      "kicker": "TECHNOLOGY STACK",
-      "headingStart": "Built with proven",
-      "headingHighlight": " technologies.",
-      "note": "The technology stack can be tailored to your project requirements."
-    },
+   "technology": {
+  "title": "Technologies We Use",
+  "description": "We use modern technologies to build secure, scalable and high-performance e-commerce applications.",
+  "items": [
+    "Next.js",
+    "React",
+    "Angular",
+    "TypeScript",
+    "Node.js",
+    "PHP",
+    "MySQL",
+    "MongoDB",
+    "Stripe",
+    "Firebase"
+  ]
+},
     "technologies": [
       "Angular",
       "Core PHP",
