@@ -421,8 +421,9 @@
       "Track order status"
     ],
    "technology": {
-  "title": "Technologies We Use",
-  "description": "We use modern technologies to build secure, scalable and high-performance e-commerce applications.",
+  "kicker": "OUR TECHNOLOGY",
+  "headingStart": "Built with",
+  "headingHighlight": "Modern Technology",
   "items": [
     "Next.js",
     "React",
@@ -434,7 +435,8 @@
     "MongoDB",
     "Stripe",
     "Firebase"
-  ]
+  ],
+  "note": "We choose reliable technologies to build secure, scalable and high-performance e-commerce applications."
 },
     "technologies": [
       "Angular",
