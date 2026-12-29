@@ -198,7 +198,7 @@ export default async function Home() {
             </p>
 
             <div className="hero-actions">
-              <Link href="#contact" className="btn btn-primary">
+              <Link href="./contact" className="btn btn-primary">
                 {t("hero.primaryButton")} <span>↗</span>
               </Link>
 
