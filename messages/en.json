@@ -57,7 +57,7 @@
       "bottom3": "AI CHATBOTS"
     },
     "about": {
-      "label": "01 / ABOUT US",
+      "label": "ABOUT US",
       "title": "Technology that moves",
       "highlight": " your business forward.",
       "paragraph1": "At KODIX Technologies, we believe technology should do more than look good. It should solve problems, simplify processes and create opportunities for growth.",
@@ -68,7 +68,7 @@
       "motto3": "Grow."
     },
     "services": {
-      "label": "02 / WHAT WE DO",
+      "label": "WHAT WE DO",
       "title": "Solutions built for",
       "highlight": " what's next.",
       "description": "Everything your business needs to build, connect and grow in a digital-first world.",
@@ -108,7 +108,7 @@
       ]
     },
     "why": {
-      "label": "03 / WHY KODIX",
+      "label": "WHY KODIX",
       "title1": "We don't just build",
       "title2": "technology.",
       "highlight": "We build possibilities.",
@@ -137,7 +137,7 @@
       "caption": "Engineering tomorrow, today."
     },
     "technology": {
-      "label": "04 / OUR TECHNOLOGY",
+      "label": "OUR TECHNOLOGY",
       "title": "Powered by the",
       "highlight": " right technology.",
       "description": "We select modern, proven technologies to create reliable and future-ready digital products."
@@ -154,7 +154,7 @@
       ]
     },
     "cta": {
-      "label": "06 / LET'S BUILD SOMETHING",
+      "label": "LET'S BUILD SOMETHING",
       "title1": "Have an idea?",
       "title2": "Let's make it",
       "highlight": "happen.",

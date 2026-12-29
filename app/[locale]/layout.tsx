@@ -32,15 +32,39 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL("https://kodix.co.in"),
+
     title: {
       default: isTamil
         ? "KODIX Technologies | இணையதள மற்றும் மென்பொருள் தீர்வுகள்"
         : "KODIX Technologies | Website & Software Development",
       template: "%s | KODIX Technologies",
     },
+
     description: isTamil
       ? "உங்கள் வணிகத்திற்கான இணையதளங்கள், மின் வணிகம் மற்றும் இணைய பயன்பாட்டு தீர்வுகள்."
       : "Professional website development, e-commerce and web application solutions for your business.",
+
+    // KODIX Favicon Configuration
+    icons: {
+      icon: [
+        {
+          url: "/favicon.ico",
+          type: "image/x-icon",
+        },
+        {
+          url: "/kodix-favicon.png",
+          type: "image/png",
+          sizes: "512x512",
+        },
+      ],
+      apple: [
+        {
+          url: "/apple-icon.png",
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
+    },
   };
 }
 

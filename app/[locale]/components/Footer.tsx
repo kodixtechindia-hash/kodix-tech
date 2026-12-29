@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link href="/" className="brand footer-logo">
             <Image
-              src="/images/kodix-logo.png"
+              src="/images/kodix-logo1.png"
               alt="KODIX Technologies"
               width={190}
               height={65}
