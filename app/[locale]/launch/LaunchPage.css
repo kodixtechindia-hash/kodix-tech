@@ -992,3 +992,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 480px) {
+  .launch-page {
+    background-size: cover;
+    background-position: center center;
+  }
+}
