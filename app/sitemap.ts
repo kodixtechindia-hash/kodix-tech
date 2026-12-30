@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://kodix.co.in";
@@ -26,6 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: page === "" ? 1 : page === "/products" ? 0.9 : 0.8,
+
+      alternates: {
+        languages: {
+          en: `${BASE_URL}/en${page}`,
+          ta: `${BASE_URL}/ta${page}`,
+        },
+      },
     }))
   );
 }
