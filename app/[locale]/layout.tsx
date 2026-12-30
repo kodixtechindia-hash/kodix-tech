@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 
 import { routing } from "../../i18n/routing";
 import "../globals.css";
@@ -95,6 +96,52 @@ export default async function LocaleLayout({
           {children}
           <Chatbot />
         </NextIntlClientProvider>
+
+        
+<body className="min-h-full flex flex-col">
+
+  {/* Google Tag Manager */}
+  <Script
+    id="gtm-data-layer"
+    strategy="afterInteractive"
+    dangerouslySetInnerHTML={{
+      __html: `
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+      `,
+    }}
+  />
+
+  <Script
+    id="google-tag-manager"
+    strategy="afterInteractive"
+    src="https://www.googletagmanager.com/gtm.js?id=GTM-WKNZGNDD"
+  />
+
+  {/* Google Tag Manager - No Script */}
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-WKNZGNDD"
+      height="0"
+      width="0"
+      style={{
+        display: "none",
+        visibility: "hidden",
+      }}
+      title="Google Tag Manager"
+    />
+  </noscript>
+
+  <NextIntlClientProvider messages={messages}>
+    {children}
+    <Chatbot />
+  </NextIntlClientProvider>
+
+</body>
+
       </body>
     </html>
   );
