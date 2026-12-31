@@ -89,12 +89,12 @@ export default function LaunchPage() {
           innovation begins today.
         </p>
 
-        {/* Official launch information */}
-        <div className="launch-official">
-          <span>OFFICIALLY LAUNCHED BY</span>
-          <h2>[Name of the Chief Guest]</h2>
-          <p>Guest of Honour</p>
-        </div>
+       {/* Official launch information */}
+<div className="launch-official">
+  <span>OFFICIALLY LAUNCHED BY</span>
+  <h2>Ms. Abinaya Shree</h2>
+  <p>Chief Guest</p>
+</div>
 
         {/* Ribbon ceremony */}
         <div className="ribbon-ceremony">
